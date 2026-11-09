@@ -1,6 +1,6 @@
 ---
 name: react-query-mutative
-description: "Use when fetching or mutating server data in React with TanStack Query v5: queryOptions and mutationOptions factories, query keys, QueryClient defaults, invalidation versus refetch, optimistic updates (UI-level or cache-level with mutative), concurrent mutations, prefetching in route loaders, and error handling."
+description: "Use when fetching or mutating server data in React with TanStack Query v5: queryOptions and mutationOptions factories, query key factories (REST-shaped, scoped by user or organization ID), QueryClient defaults, invalidation versus refetch, optimistic updates with the built-in mutation state (variables, useMutationState) and cache edits with mutative only when needed, concurrent mutations, prefetching in route loaders, and error handling."
 ---
 
 # Server state: TanStack Query v5 (+ mutative for optimistic cache edits)
@@ -24,38 +24,55 @@ import { mutationOptions, queryOptions } from '@tanstack/react-query'
 import { createContact, getContact, listContacts } from './requests'
 import type { ContactFilters } from './schemas'
 
+// Mirrors the REST path /users/:userId/contacts and /users/:userId/contacts/:id
 export const contactKeys = {
-	all: ['contacts'] as const,
-	list: (filters: ContactFilters) => [...contactKeys.all, 'list', filters] as const,
-	detail: (id: string) => [...contactKeys.all, 'detail', id] as const
+	all: (userId: string) => ['users', userId, 'contacts'] as const,
+	lists: (userId: string) => [...contactKeys.all(userId), 'list'] as const,
+	list: (userId: string, filters: ContactFilters) => [...contactKeys.lists(userId), filters] as const,
+	details: (userId: string) => [...contactKeys.all(userId), 'detail'] as const,
+	detail: (userId: string, id: string) => [...contactKeys.details(userId), id] as const
 }
 
-export const contactListQuery = (filters: ContactFilters) =>
-	queryOptions({ queryKey: contactKeys.list(filters), queryFn: () => listContacts(filters) })
+export const contactListQuery = (userId: string, filters: ContactFilters) =>
+	queryOptions({ queryKey: contactKeys.list(userId, filters), queryFn: () => listContacts(filters) })
 
-export const contactQuery = (id: string) =>
-	queryOptions({ queryKey: contactKeys.detail(id), queryFn: () => getContact(id) })
+export const contactQuery = (userId: string, id: string) =>
+	queryOptions({ queryKey: contactKeys.detail(userId, id), queryFn: () => getContact(id) })
 
-export const createContactMutation = () =>
-	mutationOptions({ mutationKey: [...contactKeys.all, 'create'], mutationFn: createContact })
+export const createContactMutation = (userId: string) =>
+	mutationOptions({ mutationKey: [...contactKeys.all(userId), 'create'], mutationFn: createContact })
 ```
 
-Components use them directly:
+Components use them directly; `userId` comes from the session the route guard put in context:
 
 ```tsx
-const { data } = useSuspenseQuery(contactQuery(id))
-const create = useMutation({
-	...createContactMutation(),
-	onSettled: () => queryClient.invalidateQueries({ queryKey: contactKeys.all })
-})
+const { session } = Route.useRouteContext()
+const { data } = useSuspenseQuery(contactQuery(session.userId, id))
 ```
 
 - `queryOptions`/`mutationOptions` give one typed definition reused by components, loaders
   (`ensureQueryData`) and prefetching. A `useContacts()` hook that only calls `useQuery` is a
   wrapper (`lean`): do not write it. Write a hook only when it adds logic.
-- Keys are hierarchical arrays from one factory per domain; include every input the result
-  depends on (filters, IDs, tenant if it can change in-session).
 - Types flow from the request function's return type; never annotate `useQuery<Contact[]>` by hand.
+
+## Query keys
+
+One key factory per domain, in the shape of
+[effective query keys](https://tkdodo.eu/blog/effective-react-query-keys#query-key-factory):
+`all`, `lists`, `list(filters)`, `details`, `detail(id)`, each built from the level above.
+
+- **Shaped like the REST path.** Owner, resource, then `list` with its filters or `detail` with
+  its ID: `/users/:userId/contacts/:id` is `['users', userId, 'contacts', 'detail', id]`. Nested
+  resources continue the path: `['users', userId, 'contacts', 'detail', id, 'notes', 'list', filters]`.
+- **Scoped by owner, always.** Data that belongs to a user starts with `['users', userId]`; data
+  that belongs to an organization starts with `['organizations', organizationId]`. Never a bare
+  `['contacts']` for owned data: a second account in the same tab, an organization switch or a
+  persisted cache would show someone else's rows.
+- **Every input in the key.** Filters, sort, page cursor and IDs; the key is the cache identity.
+- **Invalidate by level.** `contactKeys.lists(userId)` after a create, `contactKeys.detail(userId, id)`
+  after an edit, `contactKeys.all(userId)` when unsure. Never build keys as strings or inline
+  arrays outside the factory.
+- **Sign-out clears the cache:** `queryClient.clear()`.
 
 ## QueryClient
 
@@ -79,52 +96,73 @@ Errors:
 
 ## After a mutation
 
-- `invalidateQueries({ queryKey })`: marks stale and refetches active queries. The default after
-  most mutations.
-- `refetchQueries`: refetches now even if nothing is mounted. Use when the next screen (after a
-  redirect) must already be fresh.
+- `invalidateQueries({ queryKey })`: marks stale and refetches active queries. The default.
+  **Return its promise** from `onSettled` so the mutation stays pending until fresh data arrives
+  (no flicker between the optimistic and the real row).
 - `setQueryData`: when the server returns the updated record, write it into the detail query to
-  avoid a round trip, then invalidate lists.
+  skip a round trip, then invalidate lists.
+- `refetchQueries`: refetches now even if nothing is mounted; for a redirect whose next screen
+  must already be fresh.
 - With route loaders (TanStack Router), also `router.invalidate()` when loader data depends on the
   changed data.
 
 ## Optimistic updates
 
-Prefer the simplest form that works:
+Every action that changes what the user sees shows the change at once. Use the mutation's own
+state; it needs no snapshot and no rollback, because nothing is written to the cache:
 
-1. **UI-level (default):** render `mutation.variables` while `isPending` next to the list. No cache
-   surgery, nothing to roll back.
+**Same component:** render `variables` while pending.
 
 ```tsx
-const create = useMutation(createContactMutation())
-// in the list: if (create.isPending) render a pending row from create.variables
+const create = useMutation({
+	...createContactMutation(userId),
+	onSettled: () => queryClient.invalidateQueries({ queryKey: contactKeys.lists(userId) })
+})
+
+{create.isPending && <ContactRow contact={create.variables} pending />}
+{create.isError && <ContactRow contact={create.variables} failed onRetry={() => create.mutate(create.variables)} />}
 ```
 
-2. **Cache-level (when several components must show the pending change):** cancel, snapshot,
-   edit with mutative, roll back on error, invalidate on settle.
+**Another component (list in one place, form in another):** read pending mutations by key.
+
+```tsx
+const pending = useMutationState({
+	filters: { mutationKey: [...contactKeys.all(userId), 'create'], status: 'pending' },
+	// TanStack types variables as unknown here; this is the one allowed cast
+	select: (mutation) => mutation.state.variables as CreateContactInput
+})
+```
+
+On error the pending row disappears by itself (or shows a retry), and the global
+`MutationCache.onError` toast says why. That is the whole pattern: one `onSettled` returning the
+invalidation.
+
+**Cache edit (rare):** only when the change must appear inside data the UI cannot overlay, such as
+a reorder, a toggle inside a long cached list shown on several screens, or counters. Then `onMutate`
+cancels, snapshots and edits with mutative, `onError` restores, `onSettled` returns the
+invalidation:
 
 ```ts
 import { create } from 'mutative'
 
 useMutation({
-	...renameContactMutation(),
-	onMutate: async ({ id, name }) => {
-		await queryClient.cancelQueries({ queryKey: contactKeys.detail(id) })
-		const previous = queryClient.getQueryData(contactKeys.detail(id))
-		if (previous) {
-			queryClient.setQueryData(contactKeys.detail(id), create(previous, (draft) => { draft.name = name }))
-		}
+	...toggleContactMutation(userId),
+	onMutate: async ({ id, starred }) => {
+		const key = contactKeys.detail(userId, id)
+		await queryClient.cancelQueries({ queryKey: key })
+		const previous = queryClient.getQueryData(key)
+		queryClient.setQueryData(key, (old) => old && create(old, (draft) => { draft.starred = starred }))
 		return { previous }
 	},
-	onError: (_error, { id }, context) => {
-		queryClient.setQueryData(contactKeys.detail(id), context?.previous)
-	},
-	onSettled: (_data, _error, { id }) => queryClient.invalidateQueries({ queryKey: contactKeys.detail(id) })
+	onError: (_error, { id }, context) => queryClient.setQueryData(contactKeys.detail(userId, id), context?.previous),
+	onSettled: (_data, _error, { id }) => queryClient.invalidateQueries({ queryKey: contactKeys.detail(userId, id) })
 })
 ```
 
-- `getQueryData` is typed from the `queryOptions` key; no casts.
+- `getQueryData` is typed from the factory key; no casts.
 - mutative is used only for immutable edits of cached data; never for app state.
+- No optimistic update for actions whose result the user must not see before it is real:
+  payments, deletions that need confirmation, permission changes, anything irreversible.
 
 ## Rapid successive mutations (editors, builders)
 
@@ -136,14 +174,16 @@ useMutation({
 
 ## Loading data with routes
 
-- Route loaders call `queryClient.ensureQueryData(contactQuery(id))`; components read with
-  `useSuspenseQuery(contactQuery(id))`. Never `useLoaderData` for query data.
+- Route loaders call `queryClient.ensureQueryData(contactQuery(context.session.userId, id))`; components read with
+  `useSuspenseQuery(contactQuery(userId, id))`. Never `useLoaderData` for query data.
 - Prefetch on hover or intent with `queryClient.prefetchQuery(...)`.
 
 ## Never
 
 - Server data in `useState`, context or zustand.
 - `useEffect` + `fetch` for data.
-- Hand-written response types or keys built as strings.
+- Hand-written response types, keys built as strings or inline arrays, keys for owned data
+  without the user or organization ID.
+- Snapshot-and-rollback optimistic code where `variables` or `useMutationState` would do.
 - Wrapper hooks that only forward to `useQuery`/`useMutation`.
 - Swallowing errors to keep the UI green.

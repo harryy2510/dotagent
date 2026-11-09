@@ -6,7 +6,7 @@
 
 <p align="center">
   Engineering skills and shared instructions for coding agents.<br />
-  Mostly TypeScript, React, Supabase, and Cloudflare.
+  Mostly TypeScript, React, Supabase, Cloudflare, and Tauri.
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <code>21 skills</code> · <code>1 memory fragment</code> · <code>AgentSync</code>
+  <code>22 skills</code> · <code>1 memory fragment</code> · <code>AgentSync</code>
 </p>
 
 ---
@@ -136,6 +136,12 @@ Every skill is readable Markdown. Follow a name to inspect exactly what your age
 | [`tanstack-start-cloudflare`](.agentsync/skills/tanstack-start-cloudflare/SKILL.md) | Routes, loaders, server functions, and Workers deployment        |
 | [`cloudflare`](.agentsync/skills/cloudflare/SKILL.md)                               | Workers, bindings, `wrangler.jsonc`, and commands the user runs  |
 | [`vite`](.agentsync/skills/vite/SKILL.md)                                           | Vite inside Vite+: config, plugins, env exposure, SSR, packing   |
+
+### Desktop
+
+| Skill                                               | What it brings                                                               |
+| :-------------------------------------------------- | :--------------------------------------------------------------------------- |
+| [`tauri-app`](.agentsync/skills/tauri-app/SKILL.md) | Tauri 2: full-screen close, tray popovers over full screen, icons, shortcuts |
 
 ### Quality
 
@@ -291,4 +297,4 @@ DotAgent is maintained by [Hariom Sharma](https://github.com/harryy2510). It bui
 - **[OWASP GenAI Security Project](https://genai.owasp.org/llm-top-10/)**. Guidance for LLM and agentic risk checks.
 - **[Utilities Studio infrastructure](https://github.com/Utilities-Studio/infra)**. The reusable Pages deployment workflow.
 
-Official documentation remains the source of truth for stack guidance: [React](https://react.dev), [TanStack](https://tanstack.com), [Supabase](https://supabase.com/docs), [PostgreSQL](https://www.postgresql.org/docs/), [Cloudflare](https://developers.cloudflare.com/workers/), [shadcn/ui](https://ui.shadcn.com), [Tailwind CSS](https://tailwindcss.com), [React Hook Form](https://react-hook-form.com), [Zod](https://zod.dev), [Bun](https://bun.sh), [Vite+](https://viteplus.dev), [Vite](https://vite.dev), and [Playwright](https://playwright.dev).
+Official documentation remains the source of truth for stack guidance: [React](https://react.dev), [TanStack](https://tanstack.com), [Supabase](https://supabase.com/docs), [PostgreSQL](https://www.postgresql.org/docs/), [Cloudflare](https://developers.cloudflare.com/workers/), [shadcn/ui](https://ui.shadcn.com), [Tailwind CSS](https://tailwindcss.com), [React Hook Form](https://react-hook-form.com), [Zod](https://zod.dev), [Bun](https://bun.sh), [Vite+](https://viteplus.dev), [Vite](https://vite.dev), [Tauri](https://v2.tauri.app), and [Playwright](https://playwright.dev).

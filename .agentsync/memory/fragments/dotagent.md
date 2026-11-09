@@ -67,5 +67,6 @@ before apply) when the task matches.
 | shadcn components, registries, presets                       | `shadcn` (after `ui`)         |
 | Vite config, plugins, env exposure, SSR, packing             | `vite`                        |
 | Cloudflare Workers, bindings, `wrangler.jsonc`               | `cloudflare`                  |
+| Tauri desktop app: windows, tray, popover, full screen       | `tauri-app`                   |
 
 If a skill file is missing on this host, say so and stop guessing that stack.

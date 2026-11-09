@@ -27,6 +27,7 @@ Tags:
 | `fixbloat:`  | Bug fix patching a symptom, special case or workaround on a workaround                          | The root-cause fix for all callers            |
 | `client:`    | Data loaded or changed from the browser that could be a loader or server function; a token, key or internal URL in client code | Loader or server function            |
 | `nosession:` | A call that needs a user fired without a session (signed-out visitor, before the guard), or the session re-checked in components | Route guard once; server function checks first |
+| `key:`       | Query key outside the domain's key factory, not REST-shaped, or owned data without the user or organization ID | The factory key, scoped by owner |
 | `shrink:`    | Same logic, fewer lines                                                                        | Show the shorter form                         |
 
 Examples:
@@ -39,6 +40,8 @@ Examples:
 - `routes/x.ts:L20: drift: c.json({ error }) instead of fail(). Use fail() from http.ts.`
 - `status.ts:L5-19: branch: if/else on status. Record<KeyStatus, string> lookup.`
 - `projects.tsx:L14: client: useQuery fetches /api/projects from the browser. Route loader with a createServerFn.`
+- `contacts.tsx:L22-41: shrink: onMutate snapshot and rollback for a create. Render create.variables while pending; onSettled returns the invalidation.`
+- `contacts.tsx:L8: key: ['contacts', filters] for user-owned data. contactKeys.list(userId, filters).`
 - `site-nav.tsx:L9: nosession: useQuery(me) runs on public pages, 401 for every visitor. Read the session in the root loader; skip for signed-out.`
 
 Order findings by lines saved, biggest first. End with:

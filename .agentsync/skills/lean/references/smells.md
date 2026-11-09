@@ -371,6 +371,11 @@ operator choices. Everything else is a constant.
 - State copied from props: use the prop.
 - `useMemo` and `useCallback` everywhere without a measured reason.
 - Fetching in effects next to a server-state library.
+- Hand-rolled optimistic updates (snapshot, cache edit, rollback) where the mutation's own
+  `variables` or `useMutationState` shows the pending change with no cache code. See the
+  `react-query-mutative` skill.
+- Query keys built as strings or inline arrays instead of one REST-shaped key factory per domain;
+  owned data keyed without its user or organization ID.
 - A context for a value one child uses; prop drilling through layers that do not use the value.
 - Uncontrolled re-implementation of form state next to the form library.
 - `key={index}` to silence a warning.
