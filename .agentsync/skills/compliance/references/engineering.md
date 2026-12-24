@@ -5,8 +5,8 @@ evidence that proves it.
 
 ## Data classification
 
-- Classify every schema field, tool input and output, log field and event as `standard`, `pii`
-  or `phi`, in the schema itself (one source), so handling follows the class automatically.
+- Classify every schema field, tool input and output, log field and event with a class from
+  [what applies](applies.md), in the schema itself (one source), so handling follows by itself.
 - Unknown class is treated as the most sensitive.
 - Classification drives: what may be logged, kept, exported, sent to vendors or models, and the
   retention rule.
@@ -64,7 +64,7 @@ check of the audit chain.
   those are pseudonymized (the link from ID to person is removed).
 - Organization deletion tears down everything, in a checked order, with a final sweep.
 - Backups expire within a bounded period; restores must not resurrect deleted data (re-apply
-  deletions after restore).
+  deletions after restore). Regulators check this: many companies had no procedure for it.
 - Deleting a row is not crypto-shredding; only claim crypto-shredding with per-subject keys and
   proven destruction across backups.
 
@@ -73,8 +73,8 @@ Evidence: tests per category that the job deletes on time; erasure tests that ch
 ## Rights handling
 
 - Self-service where possible: profile edit, export (machine-readable), delete account.
-- A documented process for the rest, with identity verification, a log of requests and
-  deadlines (one month GDPR, 45 days US states).
+- A documented process for the rest, with identity checks, a log of requests and the clocks in
+  [deadlines](deadlines.md).
 - As a processor: tools that let customers erase and export their end users' data.
 
 ## Consent and notice
@@ -95,9 +95,9 @@ Evidence: tests per category that the job deletes on time; erasure tests that ch
 ## Incident response
 
 - Detection: monitoring and alerting on availability and security signals.
-- A plan: severity, roles, containment, evidence preservation, notification clocks (72 hours
-  GDPR authority, processor to controller without undue delay, HIPAA up to 60 days, contract
-  terms), post-incident review.
+- A plan: severity, roles, containment, evidence preservation, the notification clocks in
+  [deadlines](deadlines.md) and in contracts, post-incident review. Most clocks start when somebody
+  should have known, and "at the latest" is not a target: notify without unreasonable delay.
 - Security incidents and breaches go to affected customers directly, never on a public status
   page.
 
@@ -117,7 +117,8 @@ Evidence: tests per category that the job deletes on time; erasure tests that ch
 - Customer data not used for training or evaluation unless agreed and disclosed.
 - Model providers are vendors (register, DPA, region, retention, zero-retention options).
 - Tool outputs and model outputs are untrusted input; they cannot widen permissions.
-- Transparency where required (Article 50): users know when they deal with AI or AI content.
+- Transparency where required ([ai](rules/ai.md)): people know when they deal with AI or AI content.
+- A decision about a person keeps its inputs, model version and reason, so it can be explained and reviewed.
 
 ## Accessibility
 

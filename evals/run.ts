@@ -89,15 +89,51 @@ async function pool<T, R>(items: T[], work: (item: T) => Promise<R>) {
   return results;
 }
 
-type Result = { case: Case; withSkill: boolean; failed: string[]; answer: string };
+type Result = {
+  case: Case;
+  withSkill: boolean;
+  opened: string[];
+  failed: string[];
+  answer: string;
+};
+
+/**
+ * A real agent opens the files a skill links to. This one has no tools, so it names the files it wants
+ * and gets them, up to three times: enough for a link inside a linked file.
+ */
+async function openSkill(name: string, prompt: string) {
+  const folder = `${root}.agentsync/skills/${name}/`;
+  const closed = new Set(
+    [...new Bun.Glob("references/**/*.md").scanSync(folder)].map((path) => path.toString()),
+  );
+  const opened = [`SKILL.md\n\n${await skillText(name)}`];
+  for (let round = 0; round < 3 && closed.size; round++) {
+    const answer = await ask(
+      `You are a coding agent about to do a task. These are the skill files you have open:\n\n${opened.join("\n\n---\n\n")}\n\nWhich linked files do you need to open next for this task? Reply with JSON only: an array of paths from the skill folder, such as ["references/example.md"]. Reply [] when you have what you need.`,
+      prompt,
+    );
+    const paths: unknown = JSON.parse(answer.match(/\[[^\]]*\]/)?.[0] ?? "[]");
+    const wantedFiles = Array.isArray(paths) ? paths.filter((path) => closed.delete(path)) : [];
+    if (!wantedFiles.length) break;
+    for (const path of wantedFiles)
+      opened.push(`${path}\n\n${await readFile(folder + path, "utf8")}`);
+  }
+  return opened;
+}
 
 async function runCase(item: { case: Case; withSkill: boolean }): Promise<Result> {
-  const system = item.withSkill
-    ? `${BASE}\n\nFollow this skill:\n\n${await skillText(item.case.skill)}`
+  const files = item.withSkill ? await openSkill(item.case.skill, item.case.prompt) : [];
+  const system = files.length
+    ? `${BASE}\n\nFollow this skill:\n\n${files.join("\n\n---\n\n")}`
     : BASE;
   const answer = await ask(system, item.case.prompt);
   const failed = item.case.checks.filter((check) => !passes(check, answer));
-  return { ...item, answer, failed: failed.map((check) => check.name) };
+  return {
+    ...item,
+    opened: files.map((file) => file.slice(0, file.indexOf("\n"))),
+    answer,
+    failed: failed.map((check) => check.name),
+  };
 }
 
 async function runTriggers() {

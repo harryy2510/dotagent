@@ -103,10 +103,10 @@ Every skill is readable Markdown. Follow a name to inspect exactly what your age
 
 ### Always on
 
-| Skill                                                 | What it brings                                                                                  |
-| :---------------------------------------------------- | :---------------------------------------------------------------------------------------------- |
-| [`lean`](.agentsync/skills/lean/SKILL.md)             | No over-engineering: one source, parse once, libraries first, consistent patterns, delete bloat |
-| [`compliance`](.agentsync/skills/compliance/SKILL.md) | Privacy, security and compliance gate: GDPR, CCPA, HIPAA, SOC 2, OWASP, honest claims           |
+| Skill                                                 | What it brings                                                                                       |
+| :---------------------------------------------------- | :--------------------------------------------------------------------------------------------------- |
+| [`lean`](.agentsync/skills/lean/SKILL.md)             | No over-engineering: one source, parse once, libraries first, consistent patterns, delete bloat      |
+| [`compliance`](.agentsync/skills/compliance/SKILL.md) | Which laws apply, what to build, what proves it: privacy, health, payments, AI, SOC 2, honest claims |
 
 ### Foundation
 

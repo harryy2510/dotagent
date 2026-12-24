@@ -20,6 +20,9 @@ Versions are dates. The installer records the installed one in `.agentsync/.dota
 
 **Changed**
 
+- `compliance` was rebuilt: questions that say what applies, 25 shared controls, every deadline in one place, and
+  14 rule files checked against official texts on December 25, 2026. New: HITECH, 42 CFR Part 2, state health
+  privacy laws, the Cyber Resilience Act, CMMC, US AI laws, TCPA, BIPA and more. `compliance refresh` rechecks them.
 - Agents must not run Terraform, OpenTofu or Pulumi against state or an account.
 - `hono` covers version 5. `toolchain` covers Vite+ 1.12. `supabase-auth-data` treats
   `@supabase/server` as stable.

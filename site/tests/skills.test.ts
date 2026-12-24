@@ -87,6 +87,59 @@ describe.each(names)("skill %s", (name) => {
   });
 });
 
+describe("compliance rules", () => {
+  const rules = join(skillsDir, "compliance/references");
+  const files = [...markdownFiles(join(rules, "rules")), join(rules, "deadlines.md")];
+  // Places that make, enforce or publish the rules. A law firm or a news site can point at one, not replace it.
+  const official =
+    /^https?:\/\/(?:[\w-]+\.)*(?:gov|mil|europa\.eu|gov\.\w{2}|go\.(?:jp|kr)|gc\.ca|parl\.ca|state\.\w{2}\.us|cityofnewyork\.us|tnsosfiles\.com|flrules\.org|(?:legis|leg|legislature|le)\.[\w.]+|legislation\.gov\.uk|parliament\.uk|ico\.org\.uk|admin\.ch|cnil\.fr|gouv\.qc\.ca|iso\.org|iec\.ch|aicpa-cima\.com|aicpa\.org|pcisecuritystandards\.org|hitrustalliance\.net|cloudsecurityalliance\.org|sharedassessments\.org|iasme\.co\.uk|iaf\.nu|anab\.qualtraxcloud\.com|w3\.org|etsi\.org|uniformlaws\.org|ilga\.gov|nysenate\.gov|law\.cornell\.edu)(?:\/|$)/;
+
+  test("every rule file says when it was checked and links official sources", () => {
+    expect(files.length).toBeGreaterThan(10);
+    for (const path of files) {
+      const text = readFileSync(path, "utf8");
+      expect(text, path).toMatch(/^\*\*Checked:\*\* 20\d\d-\d\d-\d\d/m);
+      if (path.endsWith("deadlines.md")) continue;
+      expect(text, path).toMatch(/^### Does it apply\?/m);
+      expect(text, path).toContain("Quickest way out:");
+      const lines = text
+        .split("\n")
+        .flatMap((line) =>
+          [...line.matchAll(/https?:\/\/[^\s)>|\]]+/g)].map((match) => ({ line, link: match[0] })),
+        );
+      expect(lines.length, path).toBeGreaterThan(2);
+      // Some countries publish a law only as a scan. A copy may stand in when the line says that it is one.
+      const others = lines.filter(
+        ({ line, link }) => !official.test(link) && !/unofficial copy/i.test(line),
+      );
+      expect(
+        others.map(({ link }) => link),
+        path,
+      ).toEqual([]);
+    }
+  });
+
+  test("the questions lead to every rule file", () => {
+    const applies = readFileSync(join(rules, "applies.md"), "utf8");
+    const missing = markdownFiles(join(rules, "rules")).filter(
+      (path) => !applies.includes(`rules/${path.split("/").at(-1)}`),
+    );
+    expect(missing).toEqual([]);
+  });
+
+  // An old date is a reason to look, not a reason to stop somebody's commit.
+  test("rule files older than 90 days are named", () => {
+    const old = files.filter((path) => {
+      const date = /^\*\*Checked:\*\* (\S+)/m.exec(readFileSync(path, "utf8"))?.[1] ?? "";
+      return Date.now() - Date.parse(date) > 90 * 86_400_000;
+    });
+    if (old.length)
+      console.warn(
+        `Run "compliance refresh". Not checked for 90 days: ${old.map((path) => relative(rules, path)).join(", ")}`,
+      );
+  });
+});
+
 describe("pack inventory", () => {
   test("the memory fragment routes to every skill and to nothing else", () => {
     const fragment = readFileSync(join(pack, "memory/fragments/dotagent.md"), "utf8");

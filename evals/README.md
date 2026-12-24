@@ -22,3 +22,6 @@ How to read it:
 
 To add a case, copy one in `cases.ts`. Use a request someone would really type, and check for the mistake
 the skill exists to prevent.
+
+With a skill, the model first names the linked files it wants to open and gets those, as a real agent would.
+Results dated before December 25, 2026 showed it `SKILL.md` only.

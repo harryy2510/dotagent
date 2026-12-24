@@ -57,6 +57,19 @@ there is the actual complaint.
 | A section          | A folder with a `meta.json`, its name in `content/meta.json` and in `library.config.ts`    |
 | A diagram          | A list in `content/diagrams/`. See `engineering-library`                                   |
 
+A demo names the props worth trying. Take their types from the component, so a new variant shows up by itself:
+
+```tsx
+// product/showcase/demos.story.tsx
+type BadgeDemo = { children: string; tone: NonNullable<BadgeProps['tone']> }
+const BadgeStory = (props: BadgeDemo) => <Badge {...props} />
+export const badge = defineStory({
+	Component: BadgeStory,
+	args: { initial: { children: 'Overdue', tone: 'bad' } },
+	displayName: 'Badge'
+})
+```
+
 Pages use these without importing them:
 
 | Write                                              | Shows                                                    |

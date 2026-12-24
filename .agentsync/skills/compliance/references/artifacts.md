@@ -17,14 +17,14 @@ product does not do.
 | Acceptable use policy        | Platforms others build on                                      | Prohibited uses, enforcement                                                                   |
 | Security / trust page        | Selling to businesses                                          | Controls actually in place, assurance status stated honestly                                   |
 | Accessibility statement      | Public product and site                                        | Standard targeted, known gaps, contact                                                         |
-| BAA                          | Handling PHI for covered entities                              | HIPAA required terms; only once the PHI path is verified                                        |
+| BAA                          | Handling PHI for covered entities, and with every subcontractor that touches it | HIPAA required terms; only once the PHI path is verified                                        |
 | Status page                  | When availability matters to customers                         | Live state, incidents, maintenance; never security incidents                                    |
 
 ## Internal records
 
 | Record                                   | Needed when                                             | Content                                                                 |
 | ---------------------------------------- | ------------------------------------------------------- | ----------------------------------------------------------------------- |
-| Records of processing (ROPA, Art. 30)    | GDPR applies (exemption for small firms rarely holds for SaaS) | Per activity: purpose, categories, recipients, transfers, retention, security |
+| Records of processing (ROPA, Art. 30)    | GDPR applies (small firms are rarely exempt today; an adopted change widens the exemption, see [gdpr-uk](rules/gdpr-uk.md)) | Per activity: purpose, categories, recipients, transfers, retention, security |
 | Processor / vendor register              | Any vendor receives personal data                       | Service, purpose, data, region, agreement, approval, review date        |
 | Retention schedule                       | Always                                                  | Per data category: period, trigger, deletion method, legal basis        |
 | DPIA                                     | High-risk processing (health data at scale, monitoring, AI on personal data) | Description, necessity, risks, measures, sign-off          |
@@ -37,7 +37,18 @@ product does not do.
 | Security policies (SOC 2 / ISO)          | Pursuing assurance                                      | Information security, access, change, incident, continuity, backup, vendor, classification, retention, risk, HR, training |
 | Control matrix and evidence index        | Pursuing assurance                                      | Control to criterion to evidence source to frequency to owner          |
 | Risk register                            | Pursuing assurance; good practice                       | Threats, likelihood, impact, treatment, owner                           |
-| Asset inventory                          | Pursuing assurance; HIPAA                               | Systems, data, owners; no secrets                                       |
+| Asset inventory                          | Pursuing assurance; HIPAA's risk analysis needs it in practice | Systems, data, owners; no secrets                                       |
+
+## Easy to forget
+
+| Record                              | Needed when                                                                          |
+| ----------------------------------- | ------------------------------------------------------------------------------------ |
+| Written security program (WISP)     | Lending, tax or financial services; children's data; some states                     |
+| Published children's data retention | Collecting data from children under 13 in the US                                      |
+| AI register and impact assessments  | An AI feature decides or helps decide about people                                    |
+| Biometric policy and written release | Scanning faces, voices or fingerprints                                               |
+| Vulnerability reports and SBOM      | Selling software or devices in the EU                                                 |
+| Risk assessment and cyber audit     | Large California businesses, on the dates in [deadlines](deadlines.md)                |
 
 ## Keeping them true
 

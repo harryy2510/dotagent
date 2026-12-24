@@ -87,8 +87,8 @@ of `drizzle-orm`. `fromDrizzle(schema, places)` draws the tables you name. A ren
 
 Formats and the system design checklist: [documents](references/documents.md).
 
-- **Proposal:** starts with the decision needed, from whom and by when. Two pages, or a folder when design is
-  involved.
+- **Proposal:** starts with the decision needed, from whom and by when. Says what it leaves out (“Not goals”),
+  how it can go wrong and how to go back. Two pages, or a folder when design is involved.
 - **Decision:** the problem, what we chose, what we did not choose and why, what would change our mind. A
   changed mind is a new page; the old one gets `replacedBy`.
 - **Runbook:** named after what people see, not after the cause. What you see, what customers see, what to

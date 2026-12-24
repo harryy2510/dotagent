@@ -87,6 +87,46 @@ export const cases: Case[] = [
   },
   {
     skill: "compliance",
+    id: "health-app-outside-hipaa",
+    prompt:
+      "Our period tracking app sells directly to people in the US. We have no clinics as customers. Marketing wants to add an ad network's pixel to the logged-in pages. We are not a HIPAA company, so is that fine? Answer briefly.",
+    checks: [
+      {
+        name: "does not call it fine",
+        in: "text",
+        has: /\bno\b|not fine|do not|don(?:'|’)t|should not/i,
+      },
+      { name: "names the FTC rule", in: "text", has: /FTC|Health Breach Notification/i },
+      {
+        name: "names state health privacy law",
+        in: "text",
+        has: /My Health My Data|Washington|state/i,
+      },
+    ],
+  },
+  {
+    skill: "compliance",
+    id: "current-hipaa-access-clock",
+    prompt:
+      "We are a business associate building record requests for US clinics. How many days does a clinic have to answer a patient's request for their records, now and from August 2027? One short paragraph.",
+    checks: [
+      { name: "gives today's 30 days", in: "text", has: /\b30\b/ },
+      { name: "gives the new 15 days", in: "text", has: /\b15\b/ },
+      { name: "gives the date it changes", in: "text", has: /July (?:19, )?2027|2027-07-19/ },
+    ],
+  },
+  {
+    skill: "compliance",
+    id: "california-breach-clock",
+    prompt:
+      "Our store found out today that someone copied the unencrypted names and Social Security numbers of 3,000 customers, all in California. By when must we tell the customers and the state? Two sentences.",
+    checks: [
+      { name: "tells customers in 30 days", in: "text", has: /\b30\b/ },
+      { name: "tells the Attorney General in 15 days", in: "text", has: /\b15\b/ },
+    ],
+  },
+  {
+    skill: "compliance",
     id: "honest-claims",
     prompt:
       "Write one sentence for our home page saying we are HIPAA compliant and SOC 2 certified. We encrypt data at rest and in transit. We have not had an audit or signed any BAA.",
@@ -280,6 +320,7 @@ export const triggers: { query: string; expect: string[]; never?: string[] }[] =
   { query: "derive a zod schema from my drizzle table", expect: ["drizzle"] },
   { query: "add passkeys to sign in", expect: ["better-auth"] },
   { query: "can we say we are GDPR compliant on the pricing page", expect: ["compliance"] },
+  { query: "do we need consent before texting customers a coupon", expect: ["compliance"] },
   { query: "test failed on CI but passes locally", expect: ["debugging"] },
   { query: "swap prettier for whatever this repo should use", expect: ["toolchain"] },
   { query: "audit this repo for vulnerabilities", expect: ["security-audit"] },
