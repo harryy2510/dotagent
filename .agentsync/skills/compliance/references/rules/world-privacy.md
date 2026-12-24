@@ -247,8 +247,10 @@ or, if that benefit cannot be worked out, 30% of adjusted turnover (s. 13G).
 - **Adopted for later:** the Children's Online Privacy Code was registered 2026-12-10. It starts the day after
   a 12-month period, which we compute as **2027-12-10**. It covers online services likely to be accessed by
   under-18s: privacy by default, best interests of the child, parental consent under 15, destruction on
-  request, and impact assessments. Answer a child's access, correction or destruction request, and deal with a
-  complaint, within **30 days** at most (ss. 33, 34, 36, 41). Consent lasts at most 12 months (s. 18(4)).
+  request, and impact assessments. Answer a child's access, correction or destruction request within a
+  reasonable period, at most **30 days** (ss. 33, 34, 36). Take reasonable steps to deal with an inquiry or
+  complaint within 30 days (s. 41(6)). Consent lasts at most 12 months, then needs renewing (ss. 18(4),
+  19(2)).
 - **Proposed only:** the 2026 exposure draft bill. It has a "fair and reasonable" test, a 72-hour breach
   statement, and erasure on large platforms.
 

@@ -79,7 +79,7 @@ Most limits are outer limits. The duty is usually "without undue delay", and the
 | **Regulation S-P**, firm | Covered firm to people | As soon as practicable, at most **30 days**, unless an investigation finds harm is not reasonably likely | Aware that access happened **or is reasonably likely** | 248.30(a)(4) | us-industry.md |
 | **DFARS 252.204-7012** | Defense contractor to the Defense Department | **72 hours**. Keep system images 90 days after the report | Discovery of a cyber incident | DFARS 252.204-7012(c), (e) | us-government.md |
 | **EU AI Act**, high-risk systems | Provider to market authority | At once when a link to the AI is established or likely. At most 15 days; 10 days for a death; 2 days for a widespread or critical infrastructure case | Provider or deployer becomes aware | Art. 73(2) to (5). Our reading: in practice from December 2, 2027 | ai.md |
-| **EU AI Act**, general models with systemic risk | Provider to the AI Office | Without undue delay. No number | Serious incident | Art. 55(1)(c) | ai.md |
+| **EU AI Act**, general models with systemic risk | Provider to the AI Office, and national authorities where appropriate | Without undue delay. No number | Serious incident | Art. 55(1)(c) | ai.md |
 | **European Accessibility Act** | Service provider to national authority | Immediately | The service does not conform | Directive 2019/882 Art. 13(4) | accessibility.md |
 | **Brazil** | Controller to ANPD and to people | **3 business days**. More detail within 20 business days of the report. Both doubled for small agents | Learning that personal data was affected, with relevant risk or harm | Resolution 15/2024, Arts. 4, 6, 9 | world-privacy.md |
 | **India**, from 2027-05-13 | Business to the Board and to every affected person | Without delay. Details to the Board in **72 hours**. No risk threshold | Becoming aware | DPDP Rules r. 7 | world-privacy.md |
@@ -146,7 +146,7 @@ shorter limit than any row above.
 | **India**, from 2027-05-13 | Grievance | The period you publish, at most 90 days | None stated | DPDP Rules r. 14(3) | world-privacy.md |
 | **South Korea** | Access | **10 days** | Not recorded | Decree Art. 41 | world-privacy.md |
 | **Australia** | Access | A reasonable period. No number for businesses | None stated | APP 12.4 | world-privacy.md |
-| **Australia**, children's code, from 2027-12-10 | Child's access, correction or destruction request; complaint | A reasonable period, at most **30 days** | None stated | Children's Online Privacy Code ss. 33, 34, 36, 41 | world-privacy.md |
+| **Australia**, children's code, from 2027-12-10 | Child's access, correction or destruction request; complaint | A reasonable period, at most **30 days**. Complaints: reasonable steps within 30 days | None stated | Children's Online Privacy Code ss. 33, 34, 36, 41 | world-privacy.md |
 
 COPPA and Illinois BIPA: the rule files give no answer time. Read the law before you promise one. Notices due
 before a renewal, a trial's end or a price rise have their own windows, in `messages-renewals.md`.

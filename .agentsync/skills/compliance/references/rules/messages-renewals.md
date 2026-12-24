@@ -159,25 +159,44 @@ assessed after January 17, 2025 and still the one in 16 CFR 1.98.
 
 ### Does it apply?
 
-Yes, if a commercial message (email, text or in-app direct message) is sent from **or opened on** a computer in
-Canada (s. 12). One promotional purpose among several is enough (s. 1(2)). Business-to-business is included.
+Yes, if a commercial message (email, text or direct message to an account) is sent from **or opened on** a
+computer in Canada (s. 12(1)). Mail sent from Canada to other countries counts too. One promotional purpose
+among several is enough (s. 1(2)). A message that asks for consent to send marketing is itself commercial (s.
+1(3)). Selling only to businesses is not a way out by itself.
 
-**Quickest way out:** no recipients in Canada. Receipts, safety notices and account facts need no consent, but
-the act removes only the consent duty for them (s. 6(6)). They still need the sender's details and a way to
-unsubscribe.
+**Main exemptions from the message rules** (SOR/2013-221, s. 3). Check the exact conditions before you rely on
+one:
 
-**Maximum penalty:** C$10 million per violation for a company, C$1 million for a person (s. 20(4)). Directors can
-be liable (s. 31).
+- Staff of one organization write to staff of another, the two organizations have a relationship, and the
+  message concerns the activities of the one that receives it.
+- The message answers a request, inquiry or complaint, or the person asked for it.
+- The message gives notice of a legal right or duty, or enforces one.
+- It goes to a secure, limited-access account where only the account provider can send messages.
+- It stays inside a messaging service that clearly shows the sender's details and an unsubscribe in its
+  interface, and the person consented, expressly or by implication.
+- You reasonably believe it will be opened in a listed country, such as the United States, and it follows that
+  country's similar law.
+
+**Quickest way out:** you send nothing from Canada, and nobody opens your messages there.
+
+**Service messages:** a commercial message that **only** confirms a purchase, gives safety or recall facts, or
+gives facts about an ongoing account needs no consent. The act removes only the consent duty (s. 6(6)), so the
+sender's details and a way to unsubscribe are still needed. A message with no commercial purpose is outside
+these rules (s. 1(2)). We recommend sender details and an unsubscribe in both kinds.
+
+**Maximum penalty:** C$10 million per violation for a company, C$1 million for an individual (s. 20(4)).
+Directors, officers and agents are liable too if they directed, authorized, accepted or took part in the
+violation (s. 31).
 
 ### Build
 
 | What to build | Test that proves it | Citation | Control |
 | --- | --- | --- | --- |
-| Consent **before** the first message. The US opt-out approach is not enough. Implied consent covers a purchase in the last 2 years or an inquiry in the last 6 months, and some published or disclosed business addresses | A Canadian contact with no consent and no recent purchase or inquiry is not sent anything | s. 6(1), 10(9), 10(10) | Control 22 (consent record) |
-| Proof of consent: the burden is on you. Store who, when, how, the text shown and the purpose | Rebuild the record for any address | s. 10(1), 13 | Control 22 (consent record) |
-| Implied consent expires on its own | A contact whose last purchase was over 2 years ago drops out of the audience | s. 10(10), 10(14) | Control 11 (retention) |
-| Every message names the sender, gives working contact details and has a free unsubscribe | Template check fails without any of the three, service messages included | s. 6(2), 6(6), 11(1) | Control 16 (change control) |
-| Express consent before you install software on someone's computer, with its function described | The installer does nothing before the person agrees | s. 8, 10(3) to (5) | Control 22 (consent record) |
+| Consent **before** the first message. The US opt-out approach is not enough. Implied consent has a closed list of grounds. The main ones are a purchase in the last 2 years, a written contract that is current or ended in the last 2 years, an inquiry in the last 6 months, and some published or disclosed business addresses. The first message after a personal referral can be exempt | A Canadian contact with no express consent and no recorded ground is sent no marketing | s. 6(1), 10(9), 10(10), 10(13); SOR/2013-221, s. 4 | Control 22 (consent record) |
+| Proof of consent: the burden is on you. Store who, when, how, the text shown and the purpose. A request for express consent gives the purpose, your name, mailing address, a phone, email or web contact, and says consent can be withdrawn | Rebuild the record for any address; the stored request has each item | s. 10(1), 13; SOR/2012-36, s. 4 | Control 22 (consent record) |
+| Implied consent from a purchase or inquiry expires on its own. For a subscription, account or loan, the 2 years start when it **ends** | A contact whose one-time purchase was over 2 years ago, or whose inquiry was over 6 months ago, drops out of the audience. An active subscriber stays in | s. 10(10), 10(14) | Control 11 (retention) |
+| Every commercial message that is not exempt names the sender, gives a mailing address plus a phone, email or web contact, and has a free, easy unsubscribe. If they do not fit, a clear link to a free web page is allowed | Template check fails without any of the three, commercial service messages included | s. 6(2), 6(6), 11(1); SOR/2012-36, s. 2, 3 | Control 16 (change control) |
+| Express consent before your business installs software on someone else's computer, with its function described. Unexpected functions, such as hidden data collection, need a separate notice and written acknowledgment. Regulator staff say software that people install themselves is outside, but its hidden functions and background updates are not. Cookies, HTML and JavaScript count as agreed to if the person's conduct fits | The installer does nothing before the person agrees; a background update with no consent on record does not run | s. 8, 10(1), 10(3) to (5), 10(7), 10(8); SOR/2012-36, s. 5 | Control 22 (consent record) |
 
 ### Deadlines
 
@@ -194,11 +213,14 @@ Consent records, unsubscribe log with times, and template checks. Due diligence 
 
 | False | Why | Say, when true |
 | --- | --- | --- |
-| "We follow CAN-SPAM, so Canada is covered" | Canada needs consent first | "We email people in Canada only with consent" |
+| "We follow CAN-SPAM, so Canada is covered" | Canada needs consent first, express or implied | "We send marketing email to people in Canada only with consent" |
 
 ### Sources
 
 - Act, current to 2026-12-07: https://laws-lois.justice.gc.ca/eng/acts/E-1.6/FullText.html
+- Exemptions, SOR/2013-221: https://laws-lois.justice.gc.ca/eng/regulations/SOR-2013-221/FullText.html
+- Message and consent details, SOR/2012-36: https://laws-lois.justice.gc.ca/eng/regulations/SOR-2012-36/FullText.html
+- Regulator staff guidance, not binding: https://crtc.gc.ca/eng/com500/faq500.htm and on software: https://crtc.gc.ca/eng/internet/install.htm
 
 ## Automatic renewal and cancellation
 

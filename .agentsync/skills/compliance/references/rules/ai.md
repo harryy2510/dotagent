@@ -42,7 +42,7 @@ Regulation (EU) 2024/1689, as amended by Regulation (EU) 2026/1744 (in force Jul
 | High-risk deployer, same dates: a trained person with authority oversees use; workers, and people the decisions are about, are told | Named reviewer can stop or override; each notice is older than first use | Art. 26(2), (7), (11) | Control 24 (AI register) |
 | High-risk, same dates: automatic logs kept at least 6 months | Logs that are 6 months old can still be read | Art. 19, 26(6) | Control 5 (audit log), Control 11 (retention) |
 | High-risk provider: report serious incidents to the authority of the country where it happened, or to the AI Office for systems it supervises. Do not alter the system in a way that hides the cause before telling them | Timed drill: a first report, even if incomplete, goes out inside each clock below | Art. 73, 75(1a), 3(49) | Control 19 (incident process) |
-| Provider of a general model with systemic risk: track serious incidents and report them, with fixes, to the AI Office without undue delay | Timed drill reaches the AI Office contact; the incident record lists the fixes | Art. 55(1)(c) | Control 19 (incident process) |
+| Provider of a general model with systemic risk: track and document serious incidents, and report them with possible fixes to the AI Office, and to national authorities where appropriate, without undue delay | Timed drill reaches the AI Office contact; the incident record lists the possible fixes and which national authorities were considered | Art. 55(1)(c) | Control 19 (incident process) |
 | Measures that support staff AI literacy. No level has to be guaranteed | Training record per role | Art. 4 | Control 24 (AI register) |
 
 ### Deadlines

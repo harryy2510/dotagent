@@ -210,12 +210,14 @@ communication, secure configuration and marketplace rule sets are already past t
 | --- | --- | --- |
 | Vulnerability rules, both paths | Since December 7, 2026 | **March 7, 2027** |
 | Incident rules, Rev5 | January 1, 2027 | June 1, 2027 |
-| Cryptographic module and significant change rules, Rev5 | See the source below | June 1, 2027 |
-| Collaborative monitoring rules, Rev5 | See the source below | October 1, 2027 |
-| Certification data sharing rules, Rev5 | See the source below | February 1, 2028 |
+| Cryptographic module and significant change rules, Rev5 | January 1, 2027 | June 1, 2027 |
+| Collaborative monitoring rules, Rev5 | January 1, 2027 | October 1, 2027 |
+| Certification data sharing rules, Rev5 | January 1, 2027 | February 1, 2028 |
 | Incident rules, 20x | Since July 4, 2026 | First independent assessment started after January 1, 2027 |
 
 An existing certification that missed December 7, 2026 for the vulnerability rules needs a corrective action plan.
+For Rev5, the same applies after January 1, 2027 (incident, cryptographic module and significant change rules),
+April 2, 2027 (collaborative monitoring) and August 1, 2027 (certification data sharing).
 New Rev5 applications end June 11, 2027. Existing Rev5 certifications stay active until at least December 31, 2028.
 
 ### Do not claim

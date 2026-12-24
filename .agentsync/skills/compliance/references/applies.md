@@ -51,12 +51,16 @@ each kind of data, not for the company.
 
 These have no rule file. If one applies, say so, read the official text and get advice. Do not guess.
 
-- **New York financial licenses, 23 NYCRR 500:** anyone who needs a license under New York's banking, insurance
-  or financial services law. Report an incident within **72 hours** of determining it happened, and an extortion
-  payment within **24 hours**. File a yearly notice by April 15. https://www.dfs.ny.gov/cybersecurity/submissions
+- **New York financial licenses, 23 NYCRR 500:** anyone who needs a license, registration, charter or similar
+  approval under New York's banking, insurance or financial services law. A few are fully exempt (500.19).
+  Report an incident within **72 hours** of determining it happened, and an extortion payment within **24
+  hours** of paying. File a yearly notice by April 15. https://www.dfs.ny.gov/cybersecurity/submissions
 - **US state and local government buyers:** they may ask for GovRAMP, a separate program from FedRAMP.
   https://govramp.org/
 - **Police data (CJIS), state student privacy laws, and face or voice laws in Texas and Washington.**
 - **National rules:** each EU country's NIS2 law, consent age and cookie rules, and state telemarketing laws.
-- **Extra badges buyers mention:** SOC 3 (a public summary of a SOC 2 examination), ISO/IEC 27017 (cloud
-  controls) and ISO/IEC 27018 (personal data in public clouds). Voluntary, like the ones above.
+- **Extra badges buyers mention:** SOC 3 (a report on the same topics as SOC 2, with less detail, that can be
+  shared freely), ISO/IEC 27017 (security controls for cloud services, new edition July 2026) and ISO/IEC
+  27018 (personal data that a public cloud processes for its customers). Voluntary, like the ones above.
+  https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-3 and
+  https://www.iso.org/standard/27017 and https://www.iso.org/standard/27018
