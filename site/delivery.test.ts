@@ -1,10 +1,10 @@
 import { expect, test } from "vite-plus/test";
-import { mkdtemp, readFile, readdir, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { build, createServer, preview } from "vite-plus";
-import { publicFiles } from "./site-content.ts";
+import { libraryReply, publicFiles } from "./site-content.ts";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 const skillCount = (
@@ -48,7 +48,20 @@ test("development and production serve every source link as the actual file", as
       }
       // Check every local navigation target, not just the links in the file map.
       for (const [, path] of page.matchAll(/(?:href|src)="\.\/([^"]+)"/g)) {
-        expect((await fetch(`${origin}/${path}`)).status, path).toBe(200);
+        // The library is built by build.ts, which checks these links itself.
+        if (!path!.startsWith("library/"))
+          expect((await fetch(`${origin}/${path}`)).status, path).toBe(200);
+      }
+      // The home page must never stand in for a page that is missing: its links would then stack up.
+      for (const path of [
+        "nope",
+        "nope/deeper/",
+        "library/nope/",
+        "library/design/library/design/",
+      ]) {
+        const response = await fetch(`${origin}/${path}`);
+        expect(response.status, path).not.toBe(200);
+        expect(await response.text(), path).not.toContain('class="skill-row"');
       }
     }
   } finally {
@@ -57,3 +70,26 @@ test("development and production serve every source link as the actual file", as
     await rm(outDir, { recursive: true, force: true });
   }
 }, 30_000);
+
+test("development serves the built library, and says so when it is not built", async () => {
+  const folder = await mkdtemp(join(tmpdir(), "dotagent-library-"));
+  const from = pathToFileURL(`${folder}/public/`);
+  try {
+    expect((await libraryReply("/library/design/", from))?.status).toBe(503);
+    await mkdir(new URL("design/", from), { recursive: true });
+    await writeFile(new URL("index.html", from), "library");
+    await writeFile(new URL("design/index.html", from), "design");
+    await writeFile(`${folder}/private.txt`, "private");
+    expect(String((await libraryReply("/library/", from))?.body)).toBe("library");
+    expect(String((await libraryReply("/library/design/", from))?.body)).toBe("design");
+    expect((await libraryReply("/library/design", from))?.headers?.["Location"]).toBe(
+      "/library/design/",
+    );
+    expect(await libraryReply("/library/nope/", from)).toBeNull();
+    expect(await libraryReply("/library/../private.txt", from)).toBeNull();
+    expect(await libraryReply("/library/%2e%2e/private.txt", from)).toBeNull();
+    expect(await libraryReply("/library/..%2fprivate.txt", from)).toBeNull();
+  } finally {
+    await rm(folder, { recursive: true, force: true });
+  }
+});

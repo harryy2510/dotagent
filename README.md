@@ -306,7 +306,8 @@ Pre-commit runs `vp staged` on staged files; pre-push runs `bun run check`.
 The build produces `site/dist`, including the root installer at `/install`,
 the README at `/readme.md`, and the public skill files under `/pack/`.
 `site/site-content.ts` serves those same files in development, so source links
-do not depend on the current branch being published to GitHub. The page uses
+do not depend on the current branch being published to GitHub. The sample library at
+`/library/` comes from the last `bun run build`, so build once before you open it in development. The page uses
 native HTML controls and a small TypeScript interaction layer.
 
 The install box always shows the standard `https://dotagent.dev/install` command.

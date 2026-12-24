@@ -1,4 +1,5 @@
-import { readFile, readdir } from "node:fs/promises";
+import { readFile, readdir, stat } from "node:fs/promises";
+import { extname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { type Plugin } from "vite-plus";
 
@@ -27,6 +28,45 @@ export async function publicFiles() {
   return files;
 }
 
+/** The demo at /library/, as `build.ts` last built it. */
+export const libraryOutput = new URL(".library/.output/public/", import.meta.url);
+
+const types: Record<string, string> = {
+  ".css": "text/css",
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript",
+  ".json": "application/json",
+  ".md": "text/markdown; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".txt": "text/plain; charset=utf-8",
+  ".woff2": "font/woff2",
+  ".zip": "application/zip",
+  // The search index has no extension.
+  "": "application/json; charset=utf-8",
+};
+
+type Reply = { status: number; headers?: Record<string, string>; body?: string | Buffer };
+
+/** Answers an address under /library/ like the published site does, or nothing when no page has it. */
+export async function libraryReply(pathname: string, from = libraryOutput): Promise<Reply | null> {
+  if (!(await stat(new URL("index.html", from)).catch(() => null)))
+    return {
+      status: 503,
+      headers: { "Content-Type": "text/plain; charset=utf-8" },
+      body: 'The library is not built yet. Run "bun run build" in site/ once, then reload this page.\n',
+    };
+  const file = new URL(`.${pathname.slice("/library".length) || "/"}`, from);
+  if (!file.href.startsWith(from.href)) return null;
+  const found = await stat(file).catch(() => null);
+  if (found?.isDirectory() && !pathname.endsWith("/"))
+    return { status: 308, headers: { Location: `${pathname}/` } };
+  const source = found?.isDirectory() ? new URL("index.html", file) : file;
+  const body = await readFile(source).catch(() => null);
+  if (!body) return null;
+  const type = types[extname(source.pathname)] ?? "application/octet-stream";
+  return { status: 200, headers: { "Content-Type": type, "Cache-Control": "no-cache" }, body };
+}
+
 export function siteContent(): Plugin {
   return {
     name: "dotagent-public-source",
@@ -34,7 +74,18 @@ export function siteContent(): Plugin {
       const files = await publicFiles();
       for (const source of files.values()) server.watcher.add(fileURLToPath(source));
       server.middlewares.use((req, res, next) => {
-        const pathname = req.url?.split("?")[0]?.replace(/^\//, "") ?? "";
+        const address = req.url?.split("?")[0] ?? "";
+        if (/^\/library(?:\/|$)/.test(address)) {
+          libraryReply(address)
+            .then((reply) => {
+              if (!reply) return next();
+              res.writeHead(reply.status, reply.headers);
+              res.end(req.method === "HEAD" ? undefined : reply.body);
+            })
+            .catch(next);
+          return;
+        }
+        const pathname = address.replace(/^\//, "");
         const source = files.get(pathname);
         if (!source) {
           next();
@@ -57,6 +108,19 @@ export function siteContent(): Plugin {
           })
           .catch(next);
       });
+      // Runs after Vite has looked for a file or a page, so what is left does not exist.
+      return () => {
+        server.middlewares.use((req, res, next) => {
+          const address = req.url ?? "/";
+          if (address.split("?")[0]!.endsWith("index.html")) return next();
+          readFile(new URL("404.html", import.meta.url))
+            .then((page) => {
+              res.writeHead(404, { "Content-Type": "text/html; charset=utf-8" });
+              res.end(page);
+            })
+            .catch(next);
+        });
+      };
     },
     async generateBundle() {
       for (const [fileName, source] of await publicFiles()) {
