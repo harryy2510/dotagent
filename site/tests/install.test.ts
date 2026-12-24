@@ -483,6 +483,43 @@ describe("guided POSIX installer", () => {
     expect(existsSync(join(dest, "skills/testing/custom.txt"))).toBe(false);
   });
 
+  test("reports outdated and renamed skills, updates them with --force and records the version", () => {
+    const f = fixture();
+    put(join(f.source, ".agentsync/dotagent-pack.txt"), "version 2.0\nretired old-name\n");
+    const dest = join(f.project, ".agentsync");
+    const version = join(dest, ".dotagent-version");
+    put(join(dest, "skills/testing/SKILL.md"), "older version\n");
+    put(join(dest, "skills/old-name/SKILL.md"), "renamed skill\n");
+    put(join(dest, "skills/mine/SKILL.md"), "my own skill\n");
+
+    const kept = f.run(["--project", "--yes", "--agents", "claude", "--no-apply"]);
+    expect(kept.status).toBe(0);
+    expect(kept.output).toContain("different from this version: testing");
+    expect(kept.output).toContain("replaced by newer skills: old-name");
+    expect(readFileSync(join(dest, "skills/old-name/SKILL.md"), "utf8")).toBe("renamed skill\n");
+    expect(existsSync(version)).toBe(false);
+
+    const updated = f.run(["--project", "--yes", "--force", "--no-apply"]);
+    expect(updated.status).toBe(0);
+    expect(existsSync(join(dest, "skills/old-name"))).toBe(false);
+    expect(readFileSync(join(dest, "skills/mine/SKILL.md"), "utf8")).toBe("my own skill\n");
+    expect(readFileSync(version, "utf8")).toBe("2.0\n");
+    const backup = readdirSync(f.project).find((name) => name.includes(".dotagent-backup."))!;
+    expect(readFileSync(join(f.project, backup, "skills/old-name/SKILL.md"), "utf8")).toBe(
+      "renamed skill\n",
+    );
+
+    const again = f.run(["--project", "--yes", "--no-apply"]);
+    expect(again.output).toContain("DotAgent version: 2.0 (installed: 2.0)");
+    expect(again.output).not.toContain("Rerun with --force");
+  });
+
+  test("a pack without version details still installs", () => {
+    const f = fixture();
+    const result = f.run(["--project", "--yes", "--agents", "claude", "--no-apply"]);
+    expect(result.status).toBe(0);
+    expect(result.output).toContain("DotAgent version: unversioned");
+  });
   test("explicit agents are additive and enable existing disabled registrations", () => {
     const f = fixture();
     put(

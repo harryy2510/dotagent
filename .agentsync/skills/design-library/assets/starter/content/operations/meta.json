@@ -1,0 +1,12 @@
+{
+	"title": "Operations",
+	"description": "What to promise, who is on call, and what to do when something breaks.",
+	"pages": [
+		"service-levels",
+		"on-call",
+		"---When it breaks---",
+		"texts-are-late",
+		"payments-not-confirmed",
+		"database-is-slow"
+	]
+}

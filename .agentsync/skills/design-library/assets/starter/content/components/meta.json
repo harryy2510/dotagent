@@ -1,0 +1,18 @@
+{
+	"title": "Components",
+	"description": "The parts the product is built from, drawn here by the product’s own code.",
+	"pages": [
+		"kitchen-sink",
+		"---Actions---",
+		"button",
+		"segmented",
+		"---Input---",
+		"field",
+		"checkbox",
+		"switch",
+		"---Telling people---",
+		"status",
+		"notice",
+		"avatar"
+	]
+}

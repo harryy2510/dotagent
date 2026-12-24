@@ -1,0 +1,33 @@
+---
+title: For agents
+description: Everything here can be read without a browser.
+also: [ai, llm, mcp, markdown, claude, codex, cursor]
+---
+
+## Reading
+
+| Address                        | Holds                                             |
+| ------------------------------ | ------------------------------------------------- |
+| `llms.txt`                     | Every page, with one line about each              |
+| `llms-full.txt`                | All pages in one file                             |
+| Any page with `.md` at the end | That page as Markdown. Diagrams become sentences. |
+
+## As MCP tools
+
+Inside the repository, an agent can list pages, read one and search all of them:
+
+```json title=".mcp.json"
+{
+	"mcpServers": {
+		"library": { "command": "bun", "args": ["run", "--cwd", "library", "mcp"] }
+	}
+}
+```
+
+It runs on your own computer and reads the files next to it, so nothing has to be online.
+
+## Before changing the product
+
+1. Read the page of the component or flow you are about to change.
+2. Check [Decisions](/decisions) for the reason it is the way it is.
+3. Change the page in the same pull request as the code.

@@ -1,0 +1,30 @@
+---
+title: Van stock counts
+description: Know what is in each van before sending it.
+state: planned
+also: [parts, inventory, warehouse]
+---
+
+<Facts>
+	<Fact name="Decision needed">Go ahead with a trial for one company, by March 20</Fact>
+	<Fact name="Owner">Ruben Ortiz</Fact>
+	<Fact name="Costs">Two weeks for one engineer</Fact>
+</Facts>
+
+## Why
+
+One visit in nine ends with “Needs parts”. In half of those, the part was in another van less than five miles away.
+
+## What we would build
+
+- A short list per van, with the 40 parts that crew uses most.
+- When a part goes on an invoice, the count goes down by one.
+- On the board, a visit that needs a pump shows which van has one.
+
+## What we would leave out
+
+Barcodes, purchase orders and a warehouse. Three owners told us they already have those somewhere else.
+
+## What could go wrong
+
+Counts drift. If a van is wrong more than once a week, people stop trusting all of them. The trial measures exactly that, with a hand count every Friday.

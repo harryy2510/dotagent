@@ -19,4 +19,5 @@
 /.grok/
 /.factory/
 node_modules/
+evals/.runs/
 .vite-hooks/_/

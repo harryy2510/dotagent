@@ -1,0 +1,24 @@
+---
+title: Payments are not confirmed
+description: The card was charged, but the phone still says “Waiting for Stripe”.
+also: [stripe, webhook, runbook, card]
+---
+
+<Facts>
+	<Fact name="You see">The alert “Unconfirmed payments: more than 5”</Fact>
+	<Fact name="Technicians see">“Waiting for Stripe”. They must not charge again.</Fact>
+</Facts>
+
+## First, tell technicians
+
+Turn on the notice “Payments are slow. Do not charge twice.” It shows on every phone within a minute.
+
+## Check
+
+1. In Stripe, open the list of webhooks. Are they failing, or not being sent?
+2. If they fail with 400, the signing secret is wrong. Was it changed today?
+3. If they fail with 500, look in Sentry for the same minute.
+
+## Catch up
+
+Stripe keeps sending for three days, so most of them arrive by themselves. To hurry, run the job **Ask Stripe again**. It asks for every payment that is still open and is safe to run twice.

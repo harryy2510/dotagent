@@ -1,0 +1,20 @@
+---
+title: Status
+description: Says where a visit stands. Always an icon and a word.
+layout: component
+also: [badge, pill, chip, tag, visit status]
+---
+
+<Demo of="status" />
+
+## What each one means
+
+| Status      | Set by         | Means                                        |
+| ----------- | -------------- | -------------------------------------------- |
+| Scheduled   | The office     | It has a time and a technician               |
+| On the way  | The technician | The customer has been sent the tracking link |
+| Working     | The technician | They are on site and the clock is running    |
+| Needs parts | The technician | Nothing more can happen today                |
+| Done        | The technician | Signed. It may still be unpaid.              |
+
+There is no “Paid” status. Payment belongs to the invoice, not to the visit.

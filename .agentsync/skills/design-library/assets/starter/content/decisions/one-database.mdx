@@ -1,0 +1,23 @@
+---
+title: One database for everything
+description: We use one Postgres until search or size becomes a problem. Decided March 11, 2025.
+also: [postgres, aurora, search, adr]
+---
+
+<Facts>
+	<Fact name="Decided by">Leo Moss</Fact>
+	<Fact name="Look at it again">At 5 million visits, or when search takes longer than 200 ms</Fact>
+</Facts>
+
+## What we chose
+
+Visits, money and search all live in one Postgres database. Photos are files, so they go to S3.
+
+## Why
+
+We back up and restore one database, and a visit and its invoice are saved together. Search over customers uses a trigram index and answers in about 20 ms today.
+
+## What we did not choose
+
+- **A search service.** It is a copy that has to be kept in step, for a list of 900,000 names.
+- **A database per company.** 1,400 companies would mean 1,400 migrations for every change.

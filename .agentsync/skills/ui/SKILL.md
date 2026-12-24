@@ -1,6 +1,6 @@
 ---
 name: ui
-description: "Use when setting up or changing UI foundations in React: Tailwind CSS v4 and design tokens (OKLCH, semantic tokens), dark mode, cn(), component variants with CVA, React 19 component patterns, layout and responsive rules, motion with reduced-motion support, icons, toasts, design quality, accessibility (WCAG 2.2 AA), and reviews against the Web Interface Guidelines. For adding or composing shadcn components, also load the shadcn skill."
+description: "Use when setting up or changing UI foundations in React: Tailwind CSS v4 and design tokens (OKLCH, semantic tokens), dark mode, cn(), component variants with CVA, React 19 component patterns, layout and responsive rules, motion with reduced-motion support, icons, brand and cloud service logos (AWS, Azure, Google Cloud, Cloudflare), toasts, design quality, accessibility (WCAG 2.2 AA), and reviews against the Web Interface Guidelines. For adding or composing shadcn components, also load the shadcn skill."
 ---
 
 # UI foundations: Tailwind v4, tokens, React 19
@@ -118,8 +118,12 @@ tokens do the rest.
 ## Motion
 
 - `motion/react` for component animation; CSS transitions are fine for simple hover and focus
-  states.
-- Motion explains a change (enter, exit, reorder, progress); it never decorates or loops.
+  states. One animation library per project.
+- Motion explains a change (enter, exit, reorder, progress) or is the one signature moment a
+  Persuade or Experience page is built around. It is never sprinkled on everything.
+- Actions used many times a day stay fast and quiet; actions started from the keyboard do not
+  animate.
+- Animate `transform` and `opacity`; never `transition: all`.
 - Respect reduced motion everywhere: `useReducedMotion()` or the `motion-safe:`/`motion-reduce:`
   variants; nothing moves for those users except essential progress indicators.
 
@@ -130,6 +134,27 @@ tokens do the rest.
   `lucide-react`.
 - Same meaning, same icon, everywhere; keep a meaning-to-icon map when the repo has many icons.
 - Icons with meaning get an accessible name; decorative icons are `aria-hidden`.
+
+### Brand, cloud and technology logos
+
+Interface icons say what a control does; logos say whose product it is. For logos use
+[theSVG](https://thesvg.org): brands, AWS, Azure, Google Cloud, Kubernetes, developer tools and country
+flags, as official SVGs. Never redraw a logo, use a generic icon in its place, or paste one from a web
+search.
+
+```ts
+import cloudflareWorkers from '@thesvg/icons/cloudflare-workers'
+
+cloudflareWorkers.svg // also title, hex, license, and variants such as mono, light, dark, wordmark
+```
+
+- In a project, install `@thesvg/icons` or `@thesvg/react` (ask before adding it) and import one icon at a
+  time. For a one-off file, save the SVG from `https://thesvg.org/icons/<slug>/default.svg` into the repo.
+- Look the slug up, never guess it: AWS Lambda is `aws-aws-lambda`. Search the site or
+  `https://thesvg.org/api/registry.json`, which is about 2 MB, so filter it and never print it whole.
+- Not every logo has every variant; only `default` is certain. Check it on light and dark.
+- Read the icon's `license`. AWS icons are CC BY-ND: resize them, never recolour or edit them. A logo is
+  still its owner's trademark, so it may name a service but not suggest a partnership.
 
 ## Feedback
 
@@ -146,10 +171,21 @@ size at least 24×24 px.
 
 ## Design quality
 
-When the repo has no design system, decide one deliberately and write it down: a type pair, a
-colour system with one accent, a spacing scale, radius, and motion rules. Avoid default-looking
-output (generic fonts, purple gradients, everything in identical rounded cards). Spend boldness in
-one place per screen.
+The bar is a screen that could sit beside the best product and studio work. "It works" and "it looks
+like a template" are both unfinished. Pick the mode first, because it decides how bold to go:
+
+| Mode           | Surfaces                          | Motion and boldness                                         |
+| -------------- | --------------------------------- | ----------------------------------------------------------- |
+| **Persuade**   | Landing, marketing, pricing       | Bold: scroll storytelling, depth, one big hero moment       |
+| **Experience** | Portfolio, brand, showcase        | Boldest: one art-directed concept                           |
+| **Operate**    | Dashboards, admin, apps, forms    | Restrained: 150 to 250 ms feedback, no scroll effects       |
+| **Read**       | Docs, blogs, articles             | Type and rhythm first, almost no motion                     |
+
+For a new screen or a redesign, read `references/excellence.md` before writing code: the plan, the
+motion rules, the toolkit, the generic look to avoid and the proof to give.
+
+When the repo has no design system, decide one deliberately and write it down (`design-system`
+skill): a type pair, a colour system with one accent, a spacing scale, radius, and motion rules.
 
 ## Reviewing against the Web Interface Guidelines
 

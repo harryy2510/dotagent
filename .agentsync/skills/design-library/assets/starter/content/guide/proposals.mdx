@@ -1,0 +1,35 @@
+---
+title: Parts of a proposal
+description: Each page answers one question, in the order people ask them.
+also: [rfc, prd, template, propose, review]
+---
+
+## Small or large
+
+A change one person can judge in five minutes is a single page: what, why, and what it costs. Use the full set when design and engineering both have to agree. [Offline jobs](/proposals/offline-jobs) is a complete example.
+
+## The full set
+
+| Group       | Page                  | Answers                                      |
+| ----------- | --------------------- | -------------------------------------------- |
+| Start here  | Overview              | What changes, and what do you need from me?  |
+|             | What goes wrong today | Why now?                                     |
+|             | The rules             | What must stay true, whatever we build?      |
+| Design      | Screens               | What will people see?                        |
+|             | A user flow           | How do they get through it?                  |
+| Engineering | How it works          | What talks to what?                          |
+|             | Data model            | What is stored?                              |
+|             | Build plan            | In what order, and what can be switched off? |
+|             | How we know it works  | What would prove us wrong?                   |
+| Decisions   | Settled               | What is no longer up for discussion?         |
+|             | Still open            | What is waiting, and for whom?               |
+| Share       | Slides                | The same story in ten minutes                |
+
+**Overview, Settled and Still open are always there.** Leave out any other page that would be empty.
+
+## Keeping it honest
+
+- An open question has a name next to it and says what it blocks.
+- When it is answered, move it to Settled on the same day, with the date.
+- Sketches and rejected versions go under Settled with one line on why.
+- When the work is live, copy what lasts into the design and engineering pages, and set the state to Done.

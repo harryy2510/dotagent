@@ -10,7 +10,7 @@ REF=${DOTAGENT_REF:-main}
 SCOPE= PROJECT= AGENTS= SOURCE= APPLY=
 METHOD=auto YES=0 FORCE=0 DRY_RUN=0
 WORK= LOCK= USER_LOCK= STAGING= BACKUP=
-WRITTEN=0 PRESERVED=0
+WRITTEN=0 PRESERVED=0 OUTDATED= RETIRED=
 
 log() { printf '%s\n' "$*"; }
 die() { printf 'Error: %s\n' "$*" >&2; exit 1; }
@@ -38,7 +38,8 @@ Usage: sh install.sh [options]
   --yes              No prompts. Defaults to user scope and applying.
                      Fresh/empty configurations require explicit --agents.
                      Existing enabled agents are reused when omitted.
-  --force            Back up then replace only this pack's fragment/skill paths
+  --force            Update: back up, then replace only this pack's fragment and
+                     skill paths, including skills it has since renamed
   --no-apply         Install and validate canonical files; no native rendering
   --apply            Preview, then apply without a further confirmation
   --dry-run          Read-only plan; no writes, downloads, or dependency commands
@@ -457,7 +458,13 @@ done
 # A source cannot also be the destination: --force must never move its input.
 case "$SRC/" in "$DEST/"*) die "Source must be outside the installation destination." ;; esac
 case "$DEST/" in "$SRC/"*) die "Destination must be outside the source pack." ;; esac
+VERSION=
+[ ! -f "$SRC/dotagent-pack.txt" ] || VERSION=$(awk '$1=="version" { print $2; exit }' "$SRC/dotagent-pack.txt")
+case "$VERSION" in '') VERSION=unversioned ;; *[!a-zA-Z0-9.-]*) die "Unsafe pack version." ;; esac
+installed=
+[ ! -f "$DEST/.dotagent-version" ] || installed=$(head -n 1 "$DEST/.dotagent-version" | tr -cd 'a-zA-Z0-9.-')
 log "Ready: one memory fragment and $skill_count skills (including bundled files)."
+log "DotAgent version: $VERSION (installed: ${installed:-none recorded})"
 
 stage 4 "Configure agents and install the pack"
 # init refuses any populated canonical tree. Always scaffold privately, and
@@ -547,27 +554,31 @@ log "Enabled agents: $enabled"
 # Stage on the destination filesystem before moving any existing owned item.
 # Backup dirs sit OUTSIDE .agentsync: copied old skills must not be reloaded.
 STAGING=$(mktemp -d "$DEST/.dotagent-staging.XXXXXXXX") || die "Cannot stage pack files."
+# Moves an owned path into this run's backup. Sets $previous to the backup location.
+back_up() {
+  if [ -z "$BACKUP" ]; then
+    BACKUP=$(mktemp -d "$DEST.dotagent-backup.XXXXXXXX") || die "Cannot create replacement backup."
+    # Moving a file invalidates path-specific ignore rules at its old location.
+    # Protect the whole backup before moving any potentially private content.
+    printf '*\n' >"$BACKUP/.gitignore" || die "Cannot protect replacement backups from accidental commits."
+    log "Replacement backups: $BACKUP"
+  fi
+  previous="$BACKUP/$1"
+  mkdir -p "$(dirname "$previous")"
+  mv "$DEST/$1" "$previous" || die "Cannot back up $1; replacement stopped."
+}
 copy_owned() {
   from=$1; relative=$2; target="$DEST/$relative"
   safe_tree "$target"
   if [ -e "$target" ] && [ "$FORCE" -eq 0 ]; then
-    PRESERVED=$((PRESERVED + 1)); return
+    PRESERVED=$((PRESERVED + 1))
+    diff -r "$from" "$target" >/dev/null 2>&1 || OUTDATED="$OUTDATED ${relative##*/}"
+    return
   fi
   incoming="$STAGING/item"
   cp -Rp "$from" "$incoming" || die "Cannot stage $relative; existing content is unchanged."
   previous=
-  if [ -e "$target" ]; then
-    if [ -z "$BACKUP" ]; then
-      BACKUP=$(mktemp -d "$DEST.dotagent-backup.XXXXXXXX") || die "Cannot create replacement backup."
-      # Moving a file invalidates path-specific ignore rules at its old location.
-      # Protect the whole backup before moving any potentially private content.
-      printf '*\n' >"$BACKUP/.gitignore" || die "Cannot protect replacement backups from accidental commits."
-      log "Replacement backups: $BACKUP"
-    fi
-    previous="$BACKUP/$relative"
-    mkdir -p "$(dirname "$previous")"
-    mv "$target" "$previous" || die "Cannot back up $relative; replacement stopped."
-  fi
+  if [ -e "$target" ]; then back_up "$relative"; fi
   if ! mv "$incoming" "$target"; then
     [ -z "$previous" ] || mv "$previous" "$target" ||
       die "Replacement failed; restore $relative from $BACKUP."
@@ -579,7 +590,29 @@ copy_owned "$SRC/memory/fragments/dotagent.md" memory/fragments/dotagent.md
 for skill in "$SRC/skills"/*; do
   copy_owned "$skill" "skills/${skill##*/}"
 done
+# Skills this pack shipped under another name. Left in place, an agent would load
+# both the old and the new version of the same guidance.
+if [ -f "$SRC/dotagent-pack.txt" ]; then
+  for name in $(awk '$1=="retired" { print $2 }' "$SRC/dotagent-pack.txt"); do
+    case "$name" in *[!a-zA-Z0-9_-]*) die "Unsafe retired skill name in pack." ;; esac
+    [ -e "$DEST/skills/$name" ] || continue
+    safe_tree "$DEST/skills/$name"
+    if [ "$FORCE" -eq 1 ]; then
+      back_up "skills/$name"
+      log "Retired skill moved to the backup: $name"
+    else RETIRED="$RETIRED $name"
+    fi
+  done
+fi
 log "Pack paths: $WRITTEN installed, $PRESERVED preserved."
+[ -z "$OUTDATED" ] || log "Kept, but different from this version:$OUTDATED"
+[ -z "$RETIRED" ] || log "Kept, but replaced by newer skills:$RETIRED"
+if [ -n "$OUTDATED$RETIRED" ]; then
+  log "Rerun with --force to update them. Your current copies are backed up first."
+else
+  # Recorded only when the installed files really are this version.
+  printf '%s\n' "$VERSION" >"$DEST/.dotagent-version" || die "Cannot record the pack version."
+fi
 log "Canonical hooks/, mcp/, and memory/AGENTS.md were left untouched."
 
 stage 5 "Validate and preview"

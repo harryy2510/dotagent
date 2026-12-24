@@ -1,0 +1,52 @@
+{
+	"name": "library",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "vp dev",
+		"build": "vp build",
+		"preview": "vp preview",
+		"check": "vp check && vp test",
+		"fix": "vp check --fix",
+		"mcp": "bun scripts/mcp.ts"
+	},
+	"dependencies": {
+		"@base-ui/react": "1.10.0",
+		"@fontsource-variable/archivo": "5.3.1",
+		"@fontsource-variable/geist": "5.3.1",
+		"@fontsource-variable/geist-mono": "5.3.1",
+		"@fumadocs/story": "1.5.8",
+		"@tanstack/react-router": "1.172.1",
+		"@tanstack/react-start": "1.170.3",
+		"@tanstack/start-static-server-functions": "1.167.47",
+		"@thesvg/icons": "4.1.9",
+		"@xyflow/react": "13.1.0",
+		"class-variance-authority": "0.7.1",
+		"clsx": "2.1.1",
+		"fflate": "0.8.4",
+		"fumadocs-core": "17.0.6",
+		"fumadocs-mdx": "16.1.6",
+		"fumadocs-ui": "17.0.6",
+		"lucide-react": "1.96.0",
+		"react": "19.3.1",
+		"react-dom": "19.3.1",
+		"tailwind-merge": "3.7.3",
+		"zod": "4.6.7"
+	},
+	"devDependencies": {
+		"@modelcontextprotocol/server": "2.6.0",
+		"@tailwindcss/vite": "4.3.5",
+		"@types/bun": "1.5.0",
+		"@types/mdx": "2.0.14",
+		"@types/react": "19.3.4",
+		"@types/react-dom": "19.3.0",
+		"@vitejs/plugin-react": "6.4.0",
+		"nitro": "3.0.261103-rc",
+		"tailwindcss": "4.3.5",
+		"vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000",
+		"vite-plus": "1.12.0"
+	},
+	"overrides": {
+		"vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000"
+	}
+}

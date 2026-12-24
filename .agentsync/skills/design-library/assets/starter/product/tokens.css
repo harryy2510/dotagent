@@ -1,0 +1,109 @@
+/* Acme's design tokens. Everything the product draws takes its color, size and shape from here. */
+.product {
+	--background: #f4f2ec;
+	--foreground: #1c1a14;
+	--card: #ffffff;
+	--muted: #ebe8df;
+	--raised: #ffffff;
+	--muted-foreground: #615d50;
+	--border: #dcd8cb;
+	--input: #8c8778;
+	--primary: #ffc629;
+	--primary-hover: #f5b800;
+	--primary-foreground: #1c1a14;
+	--ink: #1c1a14;
+	--ink-foreground: #ffffff;
+	--night: #1c1a14;
+	--night-foreground: #ffffff;
+	--ring: #1d5fc4;
+	--link: #1650a8;
+
+	--scheduled: #dbe7fb;
+	--scheduled-foreground: #123f86;
+	--traveling: #e7defa;
+	--traveling-foreground: #4d2a94;
+	--working: #cdebe8;
+	--working-foreground: #10504b;
+	--waiting: #ffdcc7;
+	--waiting-foreground: #84330a;
+	--done: #cfeeda;
+	--done-foreground: #0f5530;
+	--danger: #b8291b;
+	--danger-soft: #fbe0db;
+
+	--radius: 10px;
+	--font-product: 'Archivo Variable', system-ui, sans-serif;
+
+	color-scheme: light;
+	font-family: var(--font-product);
+	color: var(--foreground);
+}
+
+.product[data-theme='dark'],
+.dark .product:not([data-theme]) {
+	--background: #14130f;
+	--foreground: #f6f3e9;
+	--card: #1f1d18;
+	--muted: #2b2922;
+	--raised: #47433a;
+	--muted-foreground: #b3ad9b;
+	--border: #37342b;
+	--input: #7d7868;
+	--primary: #ffc629;
+	--primary-hover: #ffd25c;
+	--primary-foreground: #1c1a14;
+	--ink: #f6f3e9;
+	--ink-foreground: #1c1a14;
+	--night: #37342b;
+	--night-foreground: #f6f3e9;
+	--ring: #8db8ff;
+	--link: #a3c6ff;
+
+	--scheduled: #1c3357;
+	--scheduled-foreground: #bcd5ff;
+	--traveling: #37275c;
+	--traveling-foreground: #dccbff;
+	--working: #123f3d;
+	--working-foreground: #a3e5df;
+	--waiting: #53290f;
+	--waiting-foreground: #ffc7a6;
+	--done: #15402a;
+	--done-foreground: #aee9c5;
+	--danger: #ff9c8f;
+	--danger-soft: #4a1d17;
+
+	color-scheme: dark;
+}
+
+/* Tailwind names for the tokens above, so `bg-primary` or `text-danger` work in every component. */
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-muted: var(--muted);
+	--color-raised: var(--raised);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-primary: var(--primary);
+	--color-primary-hover: var(--primary-hover);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-ink: var(--ink);
+	--color-ink-foreground: var(--ink-foreground);
+	--color-night: var(--night);
+	--color-night-foreground: var(--night-foreground);
+	--color-ring: var(--ring);
+	--color-link: var(--link);
+	--color-scheduled: var(--scheduled);
+	--color-scheduled-foreground: var(--scheduled-foreground);
+	--color-traveling: var(--traveling);
+	--color-traveling-foreground: var(--traveling-foreground);
+	--color-working: var(--working);
+	--color-working-foreground: var(--working-foreground);
+	--color-waiting: var(--waiting);
+	--color-waiting-foreground: var(--waiting-foreground);
+	--color-done: var(--done);
+	--color-done-foreground: var(--done-foreground);
+	--color-danger: var(--danger);
+	--color-danger-soft: var(--danger-soft);
+}

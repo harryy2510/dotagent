@@ -1,0 +1,35 @@
+---
+title: Button
+description: Starts an action. A screen has one yellow button at most.
+layout: component
+also: [action, cta, primary]
+---
+
+<Demo of="button" />
+
+## Which one
+
+| Style     | Use it for                                                     |
+| --------- | -------------------------------------------------------------- |
+| Primary   | The next step. One on a screen.                                |
+| Ink       | The main action inside a panel, next to a yellow one elsewhere |
+| Secondary | Anything else people do often                                  |
+| Quiet     | Small actions beside a heading                                 |
+| Danger    | Something that cannot be undone                                |
+
+## Getting it right
+
+<Examples>
+	<Example say="The button names the result.">
+		<Button>Finish and get paid</Button>
+	</Example>
+	<Example no say="“Submit” makes people guess what happens.">
+		<Button>Submit</Button>
+	</Example>
+	<Example say="Two words fit on every phone.">
+		<Button variant="secondary">Get directions</Button>
+	</Example>
+	<Example no say="A long label runs off a small phone. Keep it to four words.">
+		<Button>Mark this visit as finished now</Button>
+	</Example>
+</Examples>

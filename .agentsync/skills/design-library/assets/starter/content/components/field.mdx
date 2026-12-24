@@ -1,0 +1,24 @@
+---
+title: Field
+description: One labeled box to type in.
+layout: component
+also: [input, text box, form, error, validation]
+---
+
+<Demo of="field" />
+
+## Rules
+
+- The label is always visible. A placeholder is an example, and disappears when people type.
+- Check when people leave the box, not on every letter.
+- The error says what to fix: “Two digits are missing.”
+- Ask the phone for the right keyboard: `inputMode="tel"` for a number, `inputMode="decimal"` for money.
+
+<Examples>
+	<Example say="Says what is wrong and how to fix it.">
+		<Field className="w-60" defaultValue="555-01" error="Two digits are missing." label="Phone number" />
+	</Example>
+	<Example no say="“Invalid” leaves people guessing.">
+		<Field className="w-60" defaultValue="555-01" error="Invalid input" label="Phone number" />
+	</Example>
+</Examples>

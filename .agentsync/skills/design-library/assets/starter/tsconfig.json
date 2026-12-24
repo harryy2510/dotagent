@@ -1,0 +1,18 @@
+{
+	"include": ["**/*.ts", "**/*.tsx"],
+	"compilerOptions": {
+		"strict": true,
+		"noUncheckedIndexedAccess": true,
+		"jsx": "react-jsx",
+		"module": "ESNext",
+		"moduleResolution": "Bundler",
+		"lib": ["DOM", "DOM.Iterable", "ES2023"],
+		"types": ["vite/client", "bun"],
+		"isolatedModules": true,
+		"resolveJsonModule": true,
+		"skipLibCheck": true,
+		"target": "ES2023",
+		"paths": { "@/*": ["./src/*"], "@product/*": ["./product/*"] },
+		"noEmit": true
+	}
+}

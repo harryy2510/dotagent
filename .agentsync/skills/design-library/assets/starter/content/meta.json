@@ -1,0 +1,17 @@
+{
+	"title": "Acme",
+	"pages": [
+		"guide",
+		"proposals",
+		"brand",
+		"foundations",
+		"components",
+		"patterns",
+		"screens",
+		"system",
+		"data",
+		"flows",
+		"decisions",
+		"operations"
+	]
+}

@@ -1,0 +1,19 @@
+/* The library's rules sit below Tailwind's utilities, so they can never restyle a product component shown on a page. */
+@layer theme, base, library, components, utilities;
+
+/* Named folders, not a search. A search follows Git's ignore rules, and those change with where the build runs. */
+@import 'tailwindcss' source(none);
+@source '../../product';
+@source '../../content';
+@source '..';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+@import '@fumadocs/story/css/preset.css';
+@import '../../product/tokens.css';
+@import './theme.css';
+@import './shell.css' layer(library);
+@import './pages.css' layer(library);
+@import './kit.css' layer(library);
+@import './slides.css' layer(library);
+@import './diagrams.css';
+@import './overrides.css';

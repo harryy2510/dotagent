@@ -70,7 +70,7 @@ Postgres with Drizzle, use `drizzle` instead of this skill.
 
 ## Edge Functions and `@supabase/server`
 
-- `@supabase/server` (public beta in 2026; check its docs before large migrations) for stateless
+- `@supabase/server` (stable since 1.0; code from a 0.x release needs its `MIGRATION.md` rename map) for stateless
   handlers in Edge Functions, Workers, Hono and Bun: `withSupabase({ auth: 'user' }, handler)` or
   `createSupabaseContext(req, options)`.
 - `ctx.supabase` is RLS-scoped; `ctx.supabaseAdmin` is privileged (same rules as the admin client).

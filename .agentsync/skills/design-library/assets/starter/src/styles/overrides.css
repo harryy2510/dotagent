@@ -1,0 +1,34 @@
+/* Changes to parts that arrive with styles of their own: Fumadocs components and the product's root element. */
+.lib .slide {
+	color: var(--slide-ink);
+}
+
+.lib .type-scale .product {
+	color: var(--ink-1);
+}
+
+.lib :is(.colors, .shapes) .product {
+	color: var(--ink-1);
+	font-family: inherit;
+}
+
+.lib .shapes .product {
+	color: var(--ink-2);
+}
+
+.lib .play-code figure {
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+.lib .doc > h2 a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.dark .switch a[aria-current] {
+	background: #2b4754;
+	color: #ffffff;
+}

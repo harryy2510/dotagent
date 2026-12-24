@@ -1,2 +1,3 @@
 #!/bin/sh
+sh scripts/check-private-names.sh || exit 1
 cd site && node_modules/.bin/vp staged

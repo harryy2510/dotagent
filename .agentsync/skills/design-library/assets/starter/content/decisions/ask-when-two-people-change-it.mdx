@@ -1,0 +1,29 @@
+---
+title: Ask when two people change the same thing
+description: The phone shows both answers and a person picks. Decided February 24, 2026.
+also: [conflict, merge, offline, adr]
+---
+
+<Facts>
+	<Fact name="Decided by">Nadia Brandt and Leo Moss</Fact>
+	<Fact name="Replaces">[The last change wins](/decisions/last-change-wins)</Fact>
+	<Fact name="Came from">[Offline jobs](/proposals/offline-jobs)</Fact>
+</Facts>
+
+## The problem
+
+[Offline jobs](/proposals/offline-jobs) lets a technician work for hours without signal. The office changes the same visit in the meantime. When the phone comes back, the two do not agree.
+
+## What we chose
+
+Every change is written down, from the office or a phone, so each field can be compared on its own. If only one side changed it, that change is kept without a word. If both did, the technician is asked once, with both answers on the screen.
+
+## What we did not choose
+
+- **The last change wins.** It lost a signed finish time in January, and the customer was billed for an extra hour.
+- **Merge libraries such as Yjs.** They are made for people typing in one document. They cannot choose between two finish times.
+- **Lock the visit.** The office would have to wait for a phone in a basement.
+
+## What would change our mind
+
+If technicians see the question more than once a week each, we are asking too often. The number is on the Offline jobs dashboard.

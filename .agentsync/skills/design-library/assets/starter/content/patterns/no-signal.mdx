@@ -1,0 +1,29 @@
+---
+title: No signal
+description: Losing signal is a normal part of the day, so it never stops the work.
+also: [offline, sync, basement, saved]
+---
+
+<Shots of="today-offline job-offline sign-offline">Today, a visit and a signature without signal.</Shots>
+
+This is being built in [Offline jobs](/proposals/offline-jobs). Twelve technicians have the first part.
+
+## What people see
+
+1. A dark [notice](/components/notice) at the top of Today, with the number of changes waiting.
+2. One quiet line inside a visit: “No signal. Saved on this phone.”
+3. When signal returns, “Sending 3 changes”. The notice goes away when everything has arrived.
+
+## What still works
+
+| Works without signal          | Waits for signal      |
+| ----------------------------- | --------------------- |
+| Today’s and tomorrow’s visits | Visits further away   |
+| Checklists, notes, photos     | Texts to the customer |
+| Signatures and the total      | Card payments         |
+
+## Never
+
+- Never gray out the whole screen.
+- Never say “offline mode”. Nobody turned a mode on.
+- Never drop a change without telling the person who made it. See [Two versions](/patterns/two-versions).

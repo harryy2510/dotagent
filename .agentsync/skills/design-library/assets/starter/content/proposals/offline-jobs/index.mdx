@@ -1,0 +1,34 @@
+---
+title: Offline jobs
+description: Technicians can finish a whole visit without signal, and nothing they did is lost.
+state: in-progress
+cover: [today-offline, job-offline, conflict]
+also: [sync, signal, basement, offline]
+waiting:
+  - { ask: How long may a phone be away?, who: Nadia, page: proposals/offline-jobs/still-open }
+  - { ask: Can the office change a visit in progress?, who: Ruben, page: proposals/offline-jobs/still-open }
+  - { ask: Do photos wait for Wi-Fi?, who: Leo, page: proposals/offline-jobs/still-open }
+---
+
+<Facts>
+	<Fact name="Decision needed">Three [open questions](/proposals/offline-jobs/still-open), by March 13</Fact>
+	<Fact name="Owners">Ines Costa for design, Leo Moss for engineering</Fact>
+	<Fact name="Where it stands">Steps 1 to 3 of 6 are built. Twelve technicians use it.</Fact>
+	<Fact name="Affects">Every technician. The office sees one new line on the board.</Fact>
+</Facts>
+
+## The change
+
+Before this work, the phone app needed signal to save anything. This makes the phone the first place every tick, photo and signature is saved. It sends them when it can.
+
+<Shots of="today-offline job-offline conflict">The three screens that are new or different.</Shots>
+
+## What stays the same
+
+- The visit has the same steps in the same order.
+- Card payments still need signal, because the bank has to answer.
+- The office works as before. A visit that has been quiet for 30 minutes says when it last reported.
+
+## What it costs
+
+About seven weeks for two engineers and one designer. The running cost goes up by less than $40 a month, for storing the list of changes.

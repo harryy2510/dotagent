@@ -27,7 +27,7 @@ export const contactInput = z.object({
   failed.
 - Derive types; never hand-write them: `z.input<typeof s>` for what the form holds,
   `z.output<typeof s>` (= `z.infer`) for what the server receives.
-- Database-backed forms derive from the table schema (`drizzle-orm/zod` `createInsertSchema`, or the
+- Database-backed forms derive from the table schema (Drizzle's `createInsertSchema`, or the
   generated database types) and `.pick()`/`.extend()` it; never a parallel shape.
 - One "empty" per field, matching the column: nullable columns use `.nullable()` and `null`; never
   `''` in one place and `undefined` in another.

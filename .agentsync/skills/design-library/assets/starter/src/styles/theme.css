@@ -1,0 +1,84 @@
+/* The library's own look. Your product's look lives in product/tokens.css and never mixes with this. */
+:root {
+	--bg: #ffffff;
+	--side: #f5f7f8;
+	--panel: #ffffff;
+	--stage: #eef2f4;
+	--soft: #edf1f3;
+	--hover: #e9eef0;
+	--chosen: #e0e8eb;
+	--ink-1: #11181c;
+	--ink-2: #56636b;
+	--line: #e3e9ec;
+	--line-strong: #c5d0d5;
+	--field: #7f9099;
+	--anchor: #17678f;
+	--focus: #2b8db8;
+	--good: #11694a;
+	--bad: #b3261e;
+	--wait: #9a5b00;
+	--action: #11181c;
+	--action-ink: #ffffff;
+	--r-control: 7px;
+	--r-panel: 12px;
+	--node: #ffffff;
+	--node-line: #edf1f3;
+	--node-shadow: 0 0 0 1px #d9e1e5, 0 8px 16px -12px rgb(10 40 55 / 0.3);
+	--edge: #6f838d;
+	--edge-on: #17678f;
+	--dots: #d3dce0;
+	--tone-blue: #7fbcd9;
+	--tone-amber: #f3ab6b;
+	--tone-green: #6fc3a2;
+	--tone-violet: #a9a2e6;
+	--tone-ink: #0b1a21;
+}
+
+.dark {
+	--bg: #0a1d24;
+	--side: #07171d;
+	--panel: #0f2730;
+	--stage: #06151a;
+	--soft: #14303a;
+	--hover: #11282f;
+	--chosen: #173640;
+	--ink-1: #e8f1f4;
+	--ink-2: #9ab1ba;
+	--line: #18323b;
+	--line-strong: #2f505b;
+	--field: #5f828e;
+	--anchor: #8fd0e6;
+	--focus: #7cc7df;
+	--good: #86d9b6;
+	--bad: #ffaba3;
+	--wait: #f0bd6c;
+	--action: #e8f1f4;
+	--action-ink: #0a1d24;
+	--node: #12303a;
+	--node-line: #1b3d48;
+	--node-shadow: 0 0 0 1px #244954;
+	--edge: #6b929e;
+	--edge-on: #8fd0e6;
+	--dots: #10262e;
+}
+
+/* Fumadocs parts (search, code, tabs, steps, files) take the same colors. */
+:root,
+.dark {
+	--color-fd-background: var(--bg);
+	--color-fd-foreground: var(--ink-1);
+	--color-fd-card: var(--panel);
+	--color-fd-card-foreground: var(--ink-1);
+	--color-fd-popover: var(--panel);
+	--color-fd-popover-foreground: var(--ink-1);
+	--color-fd-muted: var(--soft);
+	--color-fd-muted-foreground: var(--ink-2);
+	--color-fd-border: var(--line);
+	--color-fd-primary: var(--anchor);
+	--color-fd-primary-foreground: var(--bg);
+	--color-fd-secondary: var(--soft);
+	--color-fd-secondary-foreground: var(--ink-1);
+	--color-fd-accent: var(--chosen);
+	--color-fd-accent-foreground: var(--ink-1);
+	--color-fd-ring: var(--focus);
+}

@@ -1,0 +1,29 @@
+---
+title: The database is slow
+description: The board, the phone app and the tracking page all load slowly.
+also: [postgres, aurora, locks, runbook, performance]
+---
+
+<Facts>
+	<Fact name="You see">The alert “API slower than 1 second”, and more than 80 connections in use</Fact>
+	<Fact name="People see">Spinners. Phones keep working and send later.</Fact>
+</Facts>
+
+## Find what is in the way
+
+```sql title="Who is blocking whom"
+select pid, pg_blocking_pids(pid) as blocked_by, state,
+  now() - query_start as running, left(query, 80) as query
+from pg_stat_activity
+where cardinality(pg_blocking_pids(pid)) > 0
+   or pid in (select unnest(pg_blocking_pids(pid)) from pg_stat_activity)
+order by running desc;
+```
+
+- One query that blocks many others: end that one with `select pg_terminate_backend(pid)`.
+- An empty result: nothing is blocked. Look for many copies of the same query, which usually means a missing index. Roll the release back.
+- A migration: let it finish if it has less than a minute to go. Otherwise stop it.
+
+## Never
+
+Do not restart the database first. Everything reconnects at once, and it takes longer to recover than the slow query did.

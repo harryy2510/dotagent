@@ -207,11 +207,34 @@ h2 {
 .section-copy {
   color: var(--muted);
 }
+.library,
 .skills,
 .options {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+.shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.shot {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.shot:hover {
+  border-color: var(--dot);
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.library .links {
+  flex-wrap: wrap;
 }
 .skill-group h3 {
   margin: 12px 0 4px;

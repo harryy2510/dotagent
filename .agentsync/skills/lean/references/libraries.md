@@ -17,7 +17,7 @@ below with an exact version and ask before installing. Never hand-write the colu
 | HTTP requests                                             | ofetch                                           | fetch wrappers with retry and timeout                     |
 | Environment variables                                     | `@t3-oss/env-core` with zod (one env package)    | `process.env.X` reads scattered around                    |
 | Format, lint, type check, hooks                           | Vite+ (`vp fmt`, `vp lint`, `vp check`, `vp staged`) | ESLint, Prettier, Husky, lefthook, custom scripts    |
-| Database access and types                                 | drizzle-orm, `drizzle-orm/zod`                   | SQL strings with hand-written row types                   |
+| Database access and types                                 | drizzle-orm and its Zod schemas (see `drizzle`) | SQL strings with hand-written row types                   |
 | Auth, sessions, passkeys, 2FA, SSO                        | better-auth and its plugins                      | session tables, token logic                               |
 | Encryption of secrets                                     | the cloud's Encryption SDK / platform `crypto`   | any custom crypto                                         |
 | Hashing passwords                                         | the auth library's hashing                       | custom salts and loops                                    |

@@ -1,0 +1,5 @@
+{
+	"title": "Data",
+	"description": "What Acme stores, who can see it, and when it is deleted.",
+	"pages": ["data-model", "who-can-see-what", "keeping-and-deleting"]
+}

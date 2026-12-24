@@ -117,6 +117,27 @@ projectsRouter.post('/:projectId/keys', async (c) => {
 - Runtime-specific code behind the repo's adapter seam, not `if (typeof Bun !== 'undefined')`
   checks scattered through handlers.
 
+## Hono 4 and 5
+
+Hono 5 (December 2026) has breaking changes. Read the installed version first; on 4.x, write code
+that works on both and leave the upgrade to the user.
+
+| Topic             | Hono 4                        | Hono 5                                                        |
+| ----------------- | ----------------------------- | ------------------------------------------------------------- |
+| Runtime adapters  | `hono/bun`, `hono/aws-lambda` | `@hono/bun`, `@hono/aws-lambda` (also work on 4.13.9 or later) |
+| Cloudflare Pages  | `hono/cloudflare-pages`       | Removed: use Workers with static assets                       |
+| Module format     | ESM and CommonJS              | ESM only, Node 22.12 or later, `moduleResolution: "bundler"`  |
+| `c.req.json()`    | `any`                         | `unknown` (the edge parse above already handles it)           |
+| `c.req.query()`   | `Record<string, string>`      | Values may be `undefined`                                     |
+| `c.json(undefined)` | Empty body                  | Throws: return `c.body(null, 204)`                            |
+| Mounting an app   | `app.mount(path, handler)`    | `app.all(path, mount(handler))` from `hono/mount`             |
+| Route path        | `c.req.routePath`             | `routePath(c)` from `hono/route`                              |
+
+- **Signed cookies from 4 fail verification in 5.** If sessions use `setSignedCookie`, the upgrade
+  signs users out; tell the user before proposing it.
+- `defineHandler()` and JSX signals are experimental in 5: do not use them in production code.
+- Full list: `https://hono.dev/docs/guides/migrating-to-v5`.
+
 ## Testing
 
 ```ts

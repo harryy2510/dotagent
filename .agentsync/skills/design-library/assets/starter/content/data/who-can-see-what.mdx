@@ -1,0 +1,22 @@
+---
+title: Who can see what
+description: Acme holds the data of many companies in one database. This is what keeps them apart.
+also: [permissions, tenant, roles, access, security, rls]
+---
+
+|                   | Own visits                  | All visits | Customers              | Prices        | Payouts |
+| ----------------- | --------------------------- | ---------- | ---------------------- | ------------- | ------- |
+| Technician        | Change                      | See        | Today’s and tomorrow’s | See           | No      |
+| Office            | Change                      | Change     | Change                 | Change        | No      |
+| Owner             | Change                      | Change     | Change                 | Change        | Change  |
+| Customer, by link | See one, ask for a new time | No         | No                     | See their own | No      |
+
+## Three locks
+
+1. Every table has a `company_id`, and every query is written with it.
+2. Postgres checks it again with a row policy. A query that forgets the company finds nothing.
+3. A test signs in as one company and asks for another company’s data on every route. It must get “not found”, never “not allowed”.
+
+## Support
+
+Support can open a company’s data only after the owner says yes in the app. It lasts one hour, and the owner can see what was opened.

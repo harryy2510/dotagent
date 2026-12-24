@@ -1,0 +1,24 @@
+---
+title: Downloads
+description: Made from the product’s own code every time the library is published.
+also: [assets, zip, figma, tokens, svg]
+---
+
+<Downloads />
+
+## In code
+
+Copy the folder into the app, load the stylesheet once, and put `product` on the outermost element.
+
+```tsx title="app.tsx"
+import './tokens.css'
+import { Button } from './ui/button'
+
+export const App = () => (
+	<div className="product">
+		<Button>Finish and get paid</Button>
+	</div>
+)
+```
+
+The components need Tailwind CSS 4, the Archivo font from `@fontsource-variable/archivo`, `@base-ui/react`, `class-variance-authority`, `clsx`, `tailwind-merge` and `lucide-react`.

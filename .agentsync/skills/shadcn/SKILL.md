@@ -137,6 +137,10 @@ bunx shadcn@latest add button --diff button.tsx          # Diff
 
 - [rules/forms.md](./rules/forms.md) — [rules/composition.md](./rules/composition.md) — [rules/icons.md](./rules/icons.md) — [rules/styling.md](./rules/styling.md) — [rules/base-vs-radix.md](./rules/base-vs-radix.md) — [cli.md](./cli.md) — [customization.md](./customization.md)
 
+## MCP server
+
+When the project has the shadcn MCP server configured, or the user asks to set it up, read [mcp.md](mcp.md).
+
 ## Related skills
 
 - `ui`: tokens, Tailwind v4, dark mode, motion, icons, accessibility checklist.

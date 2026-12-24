@@ -1,0 +1,24 @@
+---
+title: Texts are late
+description: Customers are not told that a technician is coming.
+also: [sms, twilio, queue, runbook]
+---
+
+<Facts>
+	<Fact name="You see">The alert “Oldest text waiting: more than 5 minutes”</Fact>
+	<Fact name="Customers see">No arrival text. The tracking page still works.</Fact>
+</Facts>
+
+## Check
+
+1. Open Twilio’s status page. If they are down, go to **Twilio is down**.
+2. Look at the failed jobs for the `texts` queue. The error is in the first line.
+3. Look at the last release. Roll it back if texts slowed down after it.
+
+## Twilio is down
+
+The worker stops taking texts, and they wait in the queue for up to an hour. Older ones are dropped on purpose: “arrives in 12 minutes” is wrong after an hour. Put a notice on the board so the office can call people.
+
+## Too many texts
+
+Each company is limited to 60 a minute. If one company has hundreds waiting, pause its texts and call them. It is usually an import that went wrong.

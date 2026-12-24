@@ -1,0 +1,5 @@
+{
+	"title": "Proposals",
+	"description": "Changes we are deciding on, building or have finished.",
+	"pages": ["offline-jobs", "van-stock", "photo-quotes", "deposits"]
+}

@@ -1,0 +1,28 @@
+---
+title: Page layouts
+description: Four of them. Pick the one that fits what the page is for.
+also: [templates, kinds of page, layout]
+---
+
+| Layout    | For                                             | Example                                                |
+| --------- | ----------------------------------------------- | ------------------------------------------------------ |
+| Reading   | Anything people read from top to bottom         | [Offline jobs, Overview](/proposals/offline-jobs)      |
+| Component | Examples that need room, with text between them | [Button](/components/button)                           |
+| Canvas    | One diagram or one live screen                  | [What it runs on](/system/what-it-runs-on)             |
+| Slides    | Presenting to people                            | [Offline jobs, Slides](/proposals/offline-jobs/slides) |
+
+A canvas page holds one thing. If it needs explaining, write a reading page next to it and link the two.
+
+## Slides
+
+Each slide is a `<Slide>` with a name, notes for the speaker, and one of five looks.
+
+```mdx title="slides.mdx"
+<Deck>
+	<Slide name="The idea" look="statement" notes="Pause here.">
+		## Losing signal should not stop a visit.
+	</Slide>
+</Deck>
+```
+
+They can show the real screens and diagrams. **Present** fills the screen, **Presenter view** adds your notes and a clock, and **PDF** opens the print window, where you save the file.

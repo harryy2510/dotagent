@@ -1,0 +1,23 @@
+{
+	"title": "Offline jobs",
+	"pages": [
+		"---Start here---",
+		"index",
+		"what-goes-wrong",
+		"rules",
+		"---Design---",
+		"screens",
+		"a-basement-visit",
+		"two-versions",
+		"---Engineering---",
+		"how-changes-are-sent",
+		"data-model",
+		"build-plan",
+		"how-we-know",
+		"---Decisions---",
+		"settled",
+		"still-open",
+		"---Share---",
+		"slides"
+	]
+}

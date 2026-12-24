@@ -1,0 +1,19 @@
+---
+title: Notice
+description: Something on this screen changes what people can do.
+layout: component
+also: [alert, banner, toast, message, offline]
+---
+
+<Demo of="notice" />
+
+## Which kind
+
+| Kind    | Example                             | Goes away              |
+| ------- | ----------------------------------- | ---------------------- |
+| Offline | No signal. Keep working.            | When signal returns    |
+| Sending | Sending 3 changes                   | When they have arrived |
+| Problem | The card was declined               | When it is fixed       |
+| Info    | The office moved your 1:00 PM visit | When it has been read  |
+
+It sits above the content it is about and pushes it down. It never covers a button, and it never disappears on a timer.

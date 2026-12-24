@@ -1,0 +1,40 @@
+---
+title: Environments
+description: Every change passes through the same two places before customers see it.
+also: [staging, production, deploy, release, rollback]
+---
+
+| Place                         | Data                              | Who can reach it |
+| ----------------------------- | --------------------------------- | ---------------- |
+| Your computer                 | Made up, by a seed script         | You              |
+| Preview, one per pull request | Made up, thrown away after a week | Anyone at Acme   |
+| Production                    | Real                              | Customers        |
+
+There is no shared staging server. It used to be broken more often than production was.
+
+## Getting a change out
+
+<Steps>
+<Step>
+### Open a pull request
+
+Checks take about six minutes. A preview link appears when they pass.
+
+</Step>
+<Step>
+### Merge it
+
+The API and the web apps go out on their own. One copy is replaced at a time, and the release stops if errors go up.
+
+</Step>
+<Step>
+### Send the phone app
+
+Small fixes are published within minutes, and a phone gets them the next time the app opens. A change to native code goes through both app stores, on Tuesdays.
+
+</Step>
+</Steps>
+
+## Going back
+
+Press **Roll back** on the last good release. It takes two minutes. Database changes are always made in two steps, so the version before still works with the new tables.

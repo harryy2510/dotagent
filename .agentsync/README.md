@@ -1,6 +1,6 @@
 # The DotAgent pack
 
-This is the canonical source for DotAgent’s shared rules and 22 engineering
+This is the canonical source for DotAgent’s shared rules and 27 engineering
 skills. [AgentSync](https://github.com/spxrogers/agentsync) renders it into your
 selected coding agents’ native configuration, at user or project scope.
 

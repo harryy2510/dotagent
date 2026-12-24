@@ -1,4 +1,4 @@
-import { copyFile } from "node:fs/promises";
+import { access, copyFile, cp, readFile, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { build } from "vite-plus";
 
@@ -13,3 +13,28 @@ await build({
 for (const name of ["_headers", "_redirects", "CNAME"]) {
   await copyFile(`${root}${name}`, `${root}dist/${name}`);
 }
+
+/** The demo at /library/ is the starter itself. It is built in a copy, so the skill's folder stays clean. */
+async function buildLibrary() {
+  const work = `${root}.library`;
+  await rm(work, { recursive: true, force: true });
+  await cp(`${root}../.agentsync/skills/design-library/assets/starter`, work, { recursive: true });
+  for (const command of [
+    ["bun", "--no-env-file", "install", "--frozen-lockfile"],
+    ["bun", "--no-env-file", "run", "build"],
+  ]) {
+    const { exitCode } = Bun.spawnSync(command, {
+      cwd: work,
+      stdout: "inherit",
+      stderr: "inherit",
+    });
+    if (exitCode !== 0) throw new Error(`The library did not build: ${command.join(" ")}`);
+  }
+  const page = await readFile(`${work}/.output/public/index.html`, "utf8");
+  for (const [, path] of page.matchAll(/href="\/library\/([^"]+\.css)"/g)) {
+    // A page that names a stylesheet the build did not write would open without any styles.
+    await access(`${work}/.output/public/${path}`);
+  }
+  await cp(`${work}/.output/public`, `${root}dist/library`, { recursive: true });
+}
+await buildLibrary();

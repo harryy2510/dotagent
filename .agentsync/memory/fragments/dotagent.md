@@ -21,7 +21,8 @@ Read both skills once per session before the first change.
 - Never read, print, edit, create or delete files named `.env*` or `.dev.vars`. Naming variables
   in source is fine.
 - Never run deploy, database, migration or cloud commands (`wrangler`, Supabase CLI, `psql`,
-  `drizzle-kit migrate/push`, AWS/GCP/Azure CLIs). Write the files, print the command, wait.
+  `drizzle-kit migrate/push`, AWS/GCP/Azure CLIs, `terraform`/`tofu`/`pulumi` against state or an
+  account, including `plan` and `preview`). Write the files, print the command, wait.
 - Git: no commands unless asked. Push only when this message asks; one push; warn before
   `main`/`master`. Never bypass hooks. Conventional Commits.
 - TypeScript only for JavaScript-platform code; `strict` on. No new `.js`/`.jsx`. No Python unless
@@ -63,10 +64,15 @@ before apply) when the task matches.
 | Server data in React: queries, mutations, cache              | `react-query-mutative`        |
 | Forms, validation, `useForm`, Zod                            | `forms-rhf-zod`               |
 | Client UI state (modals, sidebar, theme, selection)          | `zustand-x-ui-state`          |
-| Tailwind, tokens, layout, motion, icons, accessibility       | `ui`                          |
+| Tailwind, tokens, layout, motion, icons, logos, accessibility | `ui`                         |
 | shadcn components, registries, presets                       | `shadcn` (after `ui`)         |
 | Vite config, plugins, env exposure, SSR, packing             | `vite`                        |
 | Cloudflare Workers, bindings, `wrangler.jsonc`               | `cloudflare`                  |
+| Terraform or OpenTofu: modules, state, plans, imports        | `terraform`                   |
+| Pulumi: programs, components, stacks, previews               | `pulumi`                      |
+| Tokens, theme, `DESIGN.md`, shared components, UI package    | `design-system`, then `ui`    |
+| Design library: demos, screens, patterns, proposals, slides  | `design-library`              |
+| System maps, tables, flows, decisions, RFCs, runbooks        | `engineering-library`         |
 | Tauri desktop app: windows, tray, popover, full screen       | `tauri-app`                   |
 
 If a skill file is missing on this host, say so and stop guessing that stack.

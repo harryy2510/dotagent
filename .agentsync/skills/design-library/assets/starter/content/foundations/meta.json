@@ -1,0 +1,5 @@
+{
+	"title": "Foundations",
+	"description": "The colors, type and measurements every screen is made from.",
+	"pages": ["color", "type", "space-and-shape", "icons", "accessibility"]
+}

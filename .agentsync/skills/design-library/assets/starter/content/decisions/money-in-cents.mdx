@@ -1,0 +1,26 @@
+---
+title: Money is a whole number of cents
+description: We store $85.00 as 8500. Decided March 4, 2025.
+also: [currency, price, rounding, adr]
+---
+
+<Facts>
+	<Fact name="Decided by">Leo Moss</Fact>
+</Facts>
+
+## What we chose
+
+`total_cents bigint` in the database, `number` in TypeScript, and one helper that turns it into words on the screen.
+
+```ts title="packages/shared/money.ts"
+export const money = (cents: number) =>
+	new Intl.NumberFormat('en-US', { currency: 'USD', style: 'currency' }).format(cents / 100)
+```
+
+## Why
+
+`0.1 + 0.2` is not `0.3` in JavaScript. One cent of difference between the signed total and the invoice is enough for a customer to call.
+
+## Tax
+
+Tax is worked out for each line and rounded there, and the total is the sum of the lines. That is how the printed invoice adds up when somebody checks it by hand.

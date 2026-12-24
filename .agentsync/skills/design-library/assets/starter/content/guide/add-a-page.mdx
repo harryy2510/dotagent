@@ -1,0 +1,61 @@
+---
+title: Add a page
+description: A page is one text file and one line in the menu. Search finds it by itself.
+also: [write, new page, mdx, frontmatter, template]
+---
+
+<Steps>
+<Step>
+### Make the file
+
+Put it in the folder of its section, named after its title.
+
+```mdx title="content/patterns/late-arrival.mdx"
+---
+title: Late arrival
+description: What the customer sees when a technician is running behind.
+also: [delay, traffic, eta]
+---
+
+Say it before they have to ask.
+```
+
+</Step>
+<Step>
+### Put it in the menu
+
+Add its name to `meta.json` in the same folder. The order there is the order in the menu.
+
+</Step>
+<Step>
+### Look at it
+
+Run `bun run dev`, and read the page once on a narrow window before you share it.
+
+</Step>
+</Steps>
+
+## What the top of the file can say
+
+| Line               | Means                                                                                  |
+| ------------------ | -------------------------------------------------------------------------------------- |
+| `description`      | One sentence under the title. Leave it out if the title is enough.                     |
+| `also`             | Other words people search for                                                          |
+| `layout`           | `reading`, `canvas`, `component` or `slides`. See [Page layouts](/guide/page-layouts). |
+| `state`            | For a proposal: `planned`, `in-progress`, `live` or `done`                             |
+| `cover`, `waiting` | For a proposal: up to three screens, and the questions still open                      |
+| `replacedBy`       | The page to read instead                                                               |
+
+## What you can put on a page
+
+| Write                              | You get                                        |
+| ---------------------------------- | ---------------------------------------------- |
+| `<Shots of="today job" />`         | Product screens side by side. Each opens live. |
+| `<Screens of="phone board" />`     | One screen in a phone, tablet or desktop       |
+| `<Demo of="button" />`             | A component with its options and code          |
+| `<System of="production" />`       | An infrastructure map                          |
+| `<Database of="everything" />`     | Tables and how they connect                    |
+| `<UserFlow of="basement-visit" />` | Screens in the order people meet them          |
+| `<Messages of="taking-payment" />` | Who talks to whom                              |
+
+Diagrams are short lists in `content/diagrams`. You name the parts and what they connect to, and the picture is arranged for you.

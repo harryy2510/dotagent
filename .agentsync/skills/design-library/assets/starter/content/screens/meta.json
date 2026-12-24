@@ -1,0 +1,5 @@
+{
+	"title": "Screens",
+	"description": "The three places people meet Acme. Each one runs here.",
+	"pages": ["dispatch-board", "technician-app", "customer-tracking"]
+}

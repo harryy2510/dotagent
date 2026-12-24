@@ -1,0 +1,43 @@
+---
+title: Color
+description: Yellow marks the next thing to do. Nothing else on a screen is yellow.
+layout: component
+also: [colour, palette, tokens, contrast, dark]
+---
+
+## Brand
+
+<Colors group="brand" />
+
+## Where a visit stands
+
+Each status has its own color and its own icon. In code, `traveling` is “On the way” and `waiting` is “Needs parts”.
+
+<Colors group="status" />
+
+## Problems
+
+<Colors group="alert" />
+
+## Surfaces
+
+<Colors group="surface" />
+
+## Using them
+
+<Examples>
+	<Example say="One yellow button. The eye lands on it.">
+		<span className="flex gap-2.5">
+			<Button>Finish and get paid</Button>
+			<Button variant="secondary">Call</Button>
+		</span>
+	</Example>
+	<Example no say="Two yellow buttons, and the technician has to stop and read.">
+		<span className="flex gap-2.5">
+			<Button>Finish and get paid</Button>
+			<Button>Call</Button>
+		</span>
+	</Example>
+</Examples>
+
+Always write `bg-primary` or `text-danger`, never a hex value. The dark colors come with the name.

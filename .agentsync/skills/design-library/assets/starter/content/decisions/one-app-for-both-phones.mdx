@@ -1,0 +1,23 @@
+---
+title: One app for iPhone and Android
+description: Expo and React Native. Decided May 6, 2025.
+also: [expo, react native, mobile, adr]
+---
+
+<Facts>
+	<Fact name="Decided by">Nadia Brandt</Fact>
+	<Fact name="Look at it again">When a feature needs more than a week of native code</Fact>
+</Facts>
+
+## The problem
+
+Two in three technicians use Android, and most office owners have an iPhone. There are three of us who can build the app.
+
+## What we chose
+
+One Expo app. The board and the phone share their schemas, their words and most of their logic. The camera, the SQLite store and tapping a card are finished native parts.
+
+## What we did not choose
+
+- **Two native apps.** Better at the edges, but every feature takes twice as long.
+- **A website on the phone.** It cannot take a tapped card, and it stops sending photos when the phone is locked.

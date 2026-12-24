@@ -1,0 +1,24 @@
+---
+title: Icons
+layout: component
+also: [lucide, symbols]
+---
+
+Icons come from [Lucide](https://lucide.dev). Service logos in diagrams come from [theSVG](https://thesvg.org).
+
+<Stage>
+	<span className="flex flex-wrap justify-center gap-3">
+		<Status status="scheduled" />
+		<Status status="traveling" />
+		<Status status="working" />
+		<Status status="waiting" />
+		<Status status="done" />
+	</span>
+</Stage>
+
+## Rules
+
+- An icon keeps one meaning. The truck is “on the way” and nothing else.
+- Beside text it is as tall as a capital letter and a little heavier than the default line.
+- An icon on its own needs a spoken name. In code that is `aria-label`.
+- No icons for decoration. If the label works without it, leave it out.

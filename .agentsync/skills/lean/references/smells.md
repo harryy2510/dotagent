@@ -103,7 +103,7 @@ Every type derives from its one source:
 | Source of truth           | Derive with                                                          |
 | ------------------------- | -------------------------------------------------------------------- |
 | Zod schema                | `z.infer<typeof s>`, `z.input<typeof s>`                             |
-| Drizzle table             | `typeof t.$inferSelect`, `$inferInsert`, `drizzle-orm/zod` schemas   |
+| Drizzle table             | `typeof t.$inferSelect`, `$inferInsert`, Drizzle's Zod schemas    |
 | Auth library              | its exported `Session`, `User` types                                 |
 | A function                | `ReturnType`, `Parameters`, `Awaited`                                |
 | A constant                | `typeof X`, `keyof typeof X`, `(typeof X)[number]` with `as const`   |

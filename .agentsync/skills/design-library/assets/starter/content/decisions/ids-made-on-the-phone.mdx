@@ -1,0 +1,36 @@
+---
+title: Changes carry an id made on the phone
+description: Sending the same change twice does nothing. Decided February 17, 2026.
+also: [idempotency, uuid, retry, duplicate, adr]
+---
+
+<Facts>
+	<Fact name="Decided by">Leo Moss</Fact>
+	<Fact name="Came from">[Offline jobs](/proposals/offline-jobs)</Fact>
+</Facts>
+
+## The problem
+
+On weak signal, the request arrives and the answer gets lost. The phone cannot tell, so it sends the change again. Without an id we would add the same note twice, or charge twice for a pump.
+
+## What we chose
+
+The phone gives every change a UUIDv7 before it saves it. The database has a unique key on that id. A second copy is skipped, and the phone gets the same answer as the first time.
+
+```sql title="Adding a batch of changes"
+insert into visit_changes
+  (id, company_id, visit_id, source, field, value, based_on, device_id, sequence, made_at)
+select batch.id, $2, batch.visit_id, 'phone', batch.field, batch.value,
+  batch.based_on, batch.device_id, batch.sequence, batch.made_at
+from jsonb_to_recordset($1) as batch (
+  id uuid, visit_id uuid, field text, value jsonb, based_on int,
+  device_id uuid, sequence bigint, made_at timestamptz
+)
+on conflict (id) do nothing;
+```
+
+The company comes from the session, never from the phone. After this we read the stored result of every id in the batch, old or new, and send that back.
+
+## What it costs
+
+An id is 16 bytes. The clock on a phone can be wrong, so each change also carries a number that counts up on that phone. We sort by that.

@@ -9,8 +9,9 @@ One toolchain, configured in one file. Vite+ (`vite-plus`, command `vp`) bundles
 Oxlint with type-aware rules and type checking, Vitest, tsdown packing, a task runner with
 caching, staged-file checks and a git hook dispatcher. Bun installs packages and runs scripts.
 
-Researched against Vite+ 1.0 (viteplus.dev, 2026-10). Check `vp --version` and the official guide
-before relying on a flag.
+Checked against Vite+ 1.12 (viteplus.dev, December 2026), which bundles Vitest 5 and type-checks with
+`tsrs`, a Rust port of the TypeScript compiler. Vite+ releases often: check `vp --version` and the
+official guide before relying on a flag.
 
 ## Hard rules
 
@@ -152,6 +153,11 @@ jobs:
 ```
 
 - Node 24 with `actions/setup-node@v6` (Vitest inside Vite+ needs a supported Node).
+- `voidzero-dev/setup-vp` installs Vite+, Node and dependencies in one step and is a fine
+  alternative. Pin an exact release: its `v1` tag no longer receives updates.
+- Pin third-party actions to a full commit SHA with the version in a comment, above all in jobs that
+  hold secrets. Tags can be moved to malicious commits.
+- `vp check --continue-on-error` reports format, lint and type errors together in one CI run.
 - `--frozen-lockfile` always; CI never resolves new versions.
 - Least-privilege `permissions`; no secrets printed.
 

@@ -1,0 +1,29 @@
+---
+title: How we know it works
+also: [tests, metrics, success, monitoring]
+---
+
+## Before it goes out
+
+| We break                          | We expect                            |
+| --------------------------------- | ------------------------------------ |
+| Signal, halfway through sending   | Nothing is added twice               |
+| The app, right after a tap        | The tap is there when it opens again |
+| The phone’s clock, by three hours | Changes keep their order             |
+| The answer, but not the request   | The second try gets the same answer  |
+| The app version, by one month     | Its changes are still accepted       |
+
+These run on every pull request with a real SQLite file and a real Postgres. Once a week, two phones do the same in the office basement.
+
+## After it is out
+
+| Number                              | January     | Goal                      |
+| ----------------------------------- | ----------- | ------------------------- |
+| Visits with no checklist            | 18%         | Under 5%                  |
+| Finished to invoice                 | 5 h 40 min  | Under 30 min              |
+| Calls about lost work               | 212 a month | Under 20                  |
+| Times a technician is asked to pick | None yet    | Less than one a week each |
+
+## When we stop
+
+If any change is lost and we cannot say why within a day, everyone goes back to the old way until we can.

@@ -1,0 +1,667 @@
+.canvas {
+	position: relative;
+	overflow: hidden;
+	min-height: 0;
+	border-radius: var(--r-panel);
+	background: var(--stage);
+}
+
+.react-flow {
+	--xy-background-color: transparent;
+	--xy-edge-stroke: var(--edge);
+	--xy-edge-stroke-width: 2.25;
+	--xy-edge-label-background-color: var(--panel);
+	--xy-edge-label-color: var(--ink-1);
+	--xy-background-pattern-dots-color: var(--dots);
+	--xy-attribution-background-color: transparent;
+}
+
+.react-flow .react-flow__node {
+	cursor: pointer;
+	transition: opacity 0.25s;
+}
+
+.react-flow .react-flow__node:is(.react-flow__node-zone, .react-flow__node-choice) {
+	cursor: default;
+}
+
+.react-flow .dim {
+	opacity: 0.22;
+}
+
+.react-flow .react-flow__edge {
+	transition: opacity 0.25s;
+}
+
+.react-flow .react-flow__edge.on {
+	--xy-edge-stroke: var(--edge-on);
+	--xy-edge-stroke-width: 3.5;
+}
+
+.react-flow .react-flow__edge-text {
+	font-size: 17px;
+	font-weight: 550;
+	fill: var(--ink-1);
+}
+
+.react-flow .react-flow__arrowhead polyline {
+	stroke: var(--edge);
+	fill: var(--edge);
+}
+
+.react-flow .react-flow__handle {
+	width: 1px;
+	height: 1px;
+	min-width: 0;
+	min-height: 0;
+	border: 0;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.react-flow .react-flow__controls {
+	overflow: hidden;
+	border-radius: var(--r-control);
+	background: var(--panel);
+	box-shadow: 0 0 0 1px var(--line);
+}
+
+.react-flow .react-flow__controls-button {
+	width: 36px;
+	height: 36px;
+	border: 0;
+	background: transparent;
+	color: var(--ink-1);
+	fill: currentColor;
+}
+
+.react-flow .react-flow__controls-button:hover {
+	background: var(--hover);
+}
+
+.react-flow .react-flow__attribution {
+	margin: 0 14px 8px 0;
+	font-size: 11px;
+}
+
+.react-flow .react-flow__attribution a {
+	color: var(--ink-2);
+}
+
+.logo {
+	display: grid;
+	flex: none;
+	place-items: center;
+	overflow: hidden;
+	border-radius: 24%;
+	background: #fff;
+	box-shadow: 0 0 0 1px rgb(10 30 40 / 0.1);
+}
+
+.logo > img {
+	width: 62%;
+	height: 62%;
+	object-fit: contain;
+}
+
+.dark .logo:not(.logo-tile, .logo-icon) {
+	background: #dfe7ea;
+}
+
+.logo-tile {
+	box-shadow: none;
+}
+
+.logo-tile > img {
+	width: 100%;
+	height: 100%;
+}
+
+.logo-icon {
+	background: var(--soft);
+	color: var(--ink-1);
+}
+
+.service {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	height: 100%;
+	padding: 0 16px;
+	border-radius: 14px;
+	background: var(--node);
+	box-shadow: var(--node-shadow);
+	transition:
+		box-shadow 0.2s,
+		translate 0.2s;
+}
+
+.service:hover {
+	translate: 0 -2px;
+}
+
+.service[data-selected='true'],
+.table-card[data-selected='true'] {
+	box-shadow:
+		0 0 0 3px var(--edge-on),
+		var(--node-shadow);
+}
+
+.service div {
+	min-width: 0;
+}
+
+.service strong {
+	display: block;
+	font-size: 18px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+.service div span {
+	display: block;
+	margin-top: 3px;
+	font-size: 15px;
+	line-height: 1.25;
+	color: var(--ink-2);
+}
+
+[data-tone='blue'] {
+	--tone: var(--tone-blue);
+}
+
+[data-tone='amber'] {
+	--tone: var(--tone-amber);
+}
+
+[data-tone='green'] {
+	--tone: var(--tone-green);
+}
+
+[data-tone='violet'] {
+	--tone: var(--tone-violet);
+}
+
+.zone {
+	height: 100%;
+	border-radius: 22px;
+	background: color-mix(in oklab, var(--tone) 9%, var(--stage));
+	box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tone) 38%, transparent);
+}
+
+.zone-name {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: 60px;
+	padding: 0 20px;
+	font-size: 19px;
+	font-weight: 600;
+}
+
+.detail {
+	position: absolute;
+	right: 20px;
+	bottom: 20px;
+	z-index: 5;
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	width: min(440px, calc(100% - 40px));
+	padding: 18px;
+	border-radius: var(--r-panel);
+	background: var(--panel);
+	box-shadow: 0 24px 60px -20px rgb(0 20 30 / 0.45);
+	animation: rise 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.detail div {
+	flex: 1;
+}
+
+.detail strong {
+	font-size: 18px;
+	font-weight: 600;
+}
+
+.home-map .detail p,
+.detail p {
+	margin: 0;
+	font-size: 15px;
+	color: var(--ink-2);
+}
+
+.system-list,
+.drag-hint {
+	display: none;
+}
+
+/* ───────── Tables ───────── */
+.markers {
+	position: absolute;
+	width: 0;
+	height: 0;
+}
+
+.markers path {
+	fill: none;
+	stroke: var(--edge);
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 2.25;
+}
+
+.table-card {
+	height: 100%;
+	border-radius: 14px;
+	background: var(--node);
+	box-shadow: var(--node-shadow);
+}
+
+.table-card header {
+	height: 64px;
+	padding: 11px 16px;
+	border-radius: 14px 14px 0 0;
+	background: var(--tone);
+	color: var(--tone-ink);
+}
+
+/* In the dark, a full tint is the brightest thing on the page and drowns the names. */
+.dark .table-card header {
+	background: color-mix(in oklab, var(--tone) 30%, var(--node));
+	color: var(--ink-1);
+}
+
+.table-card header strong {
+	display: block;
+	font-size: 17.5px;
+	font-weight: 650;
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+}
+
+.table-card header span {
+	display: block;
+	overflow: hidden;
+	font-size: 14px;
+	line-height: 1.4;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.table-column {
+	position: relative;
+	display: grid;
+	grid-template-columns: 14px minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 10px;
+	height: 35px;
+	padding: 0 16px;
+	border-bottom: 1px solid var(--node-line);
+	font-size: 15px;
+}
+
+.table-column:last-child {
+	border-bottom: 0;
+}
+
+.table-column svg {
+	color: color-mix(in oklab, var(--tone) 60%, var(--ink-1));
+}
+
+.table-column b {
+	overflow: hidden;
+	font-weight: 450;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.table-column[data-key] b {
+	font-weight: 600;
+}
+
+.table-column em {
+	font:
+		450 13.5px/1 'Geist Mono Variable',
+		monospace;
+}
+
+.table-card footer {
+	padding: 9px 16px 0 40px;
+	font-size: 14px;
+	color: var(--ink-2);
+}
+
+/* ───────── User flows ───────── */
+.step {
+	overflow: hidden;
+	height: 100%;
+	border-radius: 14px;
+	background: var(--node);
+	box-shadow: var(--node-shadow);
+	transition: translate 0.2s;
+}
+
+.step:hover {
+	translate: 0 -3px;
+}
+
+.step-shot {
+	overflow: hidden;
+	height: 238px;
+	padding: 18px 34px 0;
+	background: color-mix(in oklab, var(--stage) 70%, var(--line));
+}
+
+.step-shot .picture {
+	border-radius: 31px;
+	box-shadow: 0 0 0 5px #0b0d10;
+}
+
+.step-shot[data-desktop='true'] {
+	padding: 26px 20px 0;
+}
+
+.step-shot[data-desktop='true'] .picture {
+	border-radius: 8px;
+	box-shadow: 0 0 0 1px var(--line-strong);
+}
+
+.step-text {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	height: 84px;
+	padding: 0 16px;
+	background: var(--node);
+}
+
+.step-text b {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background: var(--chosen);
+	font-size: 15px;
+	font-weight: 650;
+}
+
+.step-text strong {
+	display: block;
+	font-size: 21px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+}
+
+.step-text span {
+	display: block;
+	margin-top: 2px;
+	font-size: 17px;
+	line-height: 1.25;
+	color: var(--ink-2);
+}
+
+.choice {
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 200px;
+	height: 200px;
+}
+
+.choice svg {
+	position: absolute;
+	inset: 0;
+	fill: var(--tone-blue);
+}
+
+.choice strong {
+	position: relative;
+	width: 118px;
+	font-size: 19px;
+	font-weight: 650;
+	line-height: 1.2;
+	text-align: center;
+	color: var(--tone-ink);
+}
+
+.walk {
+	position: absolute;
+	top: 16px;
+	right: 16px;
+	z-index: 5;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding: 5px;
+	border-radius: 11px;
+	background: var(--panel);
+	box-shadow: 0 0 0 1px var(--line);
+	font-size: 14px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 550;
+}
+
+.walk span {
+	min-width: 56px;
+	text-align: center;
+}
+
+/* ───────── Who talks to whom ───────── */
+.sequence {
+	--column: minmax(148px, 1fr);
+	overflow: auto;
+	min-height: 0;
+	border-radius: var(--r-panel);
+	background: var(--stage);
+	scrollbar-width: thin;
+	scrollbar-color: var(--line-strong) transparent;
+}
+
+.sequence-lanes,
+.sequence li {
+	display: grid;
+	grid-template-columns: repeat(var(--lanes), var(--column));
+	min-width: calc(var(--lanes) * 148px);
+}
+
+.sequence-lanes {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	padding: 18px 0 12px;
+	background: var(--stage);
+}
+
+.sequence-lanes > div {
+	display: grid;
+	justify-items: center;
+	gap: 8px;
+	font-size: 15px;
+	line-height: 1.25;
+	text-align: center;
+}
+
+.sequence-lanes strong {
+	font-weight: 600;
+}
+
+.sequence ol {
+	position: relative;
+	min-width: calc(var(--lanes) * 148px);
+	padding-bottom: 32px;
+	background: repeating-linear-gradient(
+			90deg,
+			transparent 0 calc(50% - 0.75px),
+			var(--line-strong) calc(50% - 0.75px) calc(50% + 0.75px),
+			transparent calc(50% + 0.75px) 100%
+		)
+		0 0 / calc(100% / var(--lanes)) 100%;
+}
+
+.sequence li > div {
+	grid-column: calc(var(--from) + 1) / span calc(var(--over) + 1);
+	padding: 16px calc(50% / (var(--over) + 1)) 0;
+	font-size: 15px;
+	line-height: 1.4;
+	text-align: center;
+}
+
+.sequence p,
+.sequence small {
+	display: block;
+	width: fit-content;
+	max-width: calc(100% - 12px);
+	margin: 0 auto;
+	padding: 0 8px;
+	background: var(--stage);
+	text-wrap: balance;
+}
+
+.sequence p span {
+	font-weight: 550;
+}
+
+.sequence p b {
+	margin-right: 4px;
+	font-weight: 500;
+	color: var(--ink-2);
+}
+
+.sequence small {
+	font-size: 14px;
+	color: var(--ink-2);
+}
+
+.sequence i {
+	position: relative;
+	display: block;
+	height: 2px;
+	margin: 7px 3px 6px;
+	background: var(--edge-on);
+}
+
+.sequence i::after {
+	content: '';
+	position: absolute;
+	top: -5px;
+	right: -2px;
+	border: 6px solid transparent;
+	border-right: 0;
+	border-left: 10px solid var(--edge-on);
+}
+
+.sequence [data-back] i::after {
+	right: auto;
+	left: -2px;
+	rotate: 180deg;
+}
+
+.sequence [data-inside] > div {
+	grid-column: calc(var(--from) + 1);
+	margin: 16px 10px 2px;
+	padding: 10px 4px 11px;
+	border-radius: 10px;
+	background: var(--node);
+	box-shadow: var(--node-shadow);
+}
+
+.sequence [data-inside] :is(p, small) {
+	max-width: none;
+	background: none;
+}
+
+@media (max-width: 899px) {
+	.canvas:has(> .system-list) {
+		overflow-y: auto;
+	}
+
+	.canvas:has(> .system-list) > :is(.react-flow, .detail, .drag-hint) {
+		display: none;
+	}
+
+	.system-list {
+		display: grid;
+		gap: 12px;
+		padding: 12px;
+	}
+
+	.system-list section {
+		padding: 14px;
+		border-radius: 16px;
+		background: color-mix(in oklab, var(--tone) 11%, var(--stage));
+		box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tone) 38%, transparent);
+	}
+
+	.system-list h2 {
+		margin-bottom: 10px;
+		font-size: 17px;
+		font-weight: 600;
+	}
+
+	.system-list ul {
+		display: grid;
+		gap: 8px;
+	}
+
+	.system-list li {
+		display: grid;
+		grid-template-columns: 44px minmax(0, 1fr);
+		gap: 12px;
+		padding: 12px;
+		border-radius: 12px;
+		background: var(--node);
+		box-shadow: var(--node-shadow);
+	}
+
+	.system-list strong {
+		font-size: 16px;
+		font-weight: 600;
+	}
+
+	.system-list p {
+		margin: 2px 0 0;
+		font-size: 14.5px;
+		line-height: 1.45;
+		color: var(--ink-2);
+	}
+
+	.system-list small {
+		display: block;
+		margin-top: 6px;
+		font-size: 14px;
+		font-weight: 500;
+	}
+
+	.drag-hint {
+		display: block;
+		position: absolute;
+		bottom: 28px;
+		left: 50%;
+		z-index: 4;
+		padding: 0 8px;
+		font-size: 13px;
+		white-space: nowrap;
+		color: var(--ink-2);
+	}
+
+	.react-flow .react-flow__attribution {
+		display: none;
+	}
+
+	.walk button {
+		min-width: 44px;
+		height: 44px;
+	}
+
+	.react-flow .react-flow__controls-button {
+		width: 44px;
+		height: 44px;
+	}
+}

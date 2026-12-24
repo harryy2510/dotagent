@@ -7,12 +7,12 @@
     <meta name="theme-color" content="#131514" media="(prefers-color-scheme: dark)" />
     <meta
       name="description"
-      content="Rules and skills for coding agents. One rules file and 22 skills for Claude Code, Codex, Cursor and other agents, installed through AgentSync."
+      content="Rules and skills for coding agents. One rules file and 27 skills for Claude Code, Codex, Cursor and other agents, installed through AgentSync."
     />
     <meta property="og:title" content="DotAgent / Rules and skills for coding agents" />
     <meta
       property="og:description"
-      content="One rules file and 22 skills for coding agents, installed through AgentSync."
+      content="One rules file and 27 skills for coding agents, installed through AgentSync."
     />
     <meta property="og:type" content="website" />
     <link rel="icon" href="./mark.png" />
@@ -27,7 +27,8 @@
           ><span class="brand-dot" aria-hidden="true"></span>agent</a
         >
         <nav aria-label="Main navigation">
-          <a href="#skills">Skills</a><a href="https://github.com/harryy2510/dotagent">GitHub</a>
+          <a href="#library">Library</a><a href="#skills">Skills</a
+          ><a href="https://github.com/harryy2510/dotagent">GitHub</a>
         </nav>
       </header>
 
@@ -35,10 +36,10 @@
         <section class="intro" aria-labelledby="intro-title">
           <h1 id="intro-title">Rules and skills for coding agents.</h1>
           <p class="lead">
-            One <a href="./pack/memory/fragments/dotagent.md" data-source>rules file</a> and 22
+            One <a href="./pack/memory/fragments/dotagent.md" data-source>rules file</a> and 27
             skills for Claude Code, Codex, Cursor and other agents. TypeScript, React, Hono,
-            Drizzle, Postgres, Supabase, Cloudflare, Tauri. Plain Markdown, synced to each agent by
-            <a href="https://github.com/spxrogers/agentsync">AgentSync</a>.
+            Drizzle, Postgres, Supabase, Cloudflare, Terraform, Pulumi, Tauri. Plain Markdown,
+            synced to each agent by <a href="https://github.com/spxrogers/agentsync">AgentSync</a>.
           </p>
 
           <div class="install" id="install">
@@ -64,6 +65,47 @@
             </p>
             <p class="sr-only" id="copy-status" role="status"></p>
           </div>
+        </section>
+
+        <section class="library" id="library" aria-labelledby="library-title">
+          <h2 id="library-title">A design and engineering library to copy</h2>
+          <p class="section-copy">
+            Live components and screens, infrastructure maps, database tables, user flows, proposals
+            and slides. The sample is a finished library for Acme, a made-up home-repair company.
+            The <code>design-library</code> skill ships it as a starter.
+          </p>
+          <a class="shot" href="./library/design/">
+            <img
+              src="./images/library-design.webp"
+              width="2160"
+              height="1350"
+              alt="The design library: a dispatch board, a phone app, the logo, type, colors and components"
+            />
+          </a>
+          <div class="shots">
+            <a class="shot" href="./library/engineering/">
+              <img
+                src="./images/library-engineering.webp"
+                width="2160"
+                height="1350"
+                loading="lazy"
+                alt="The engineering library: a map of apps, AWS services and outside services with their logos"
+              />
+            </a>
+            <a class="shot" href="./library/proposals/offline-jobs/slides/">
+              <img
+                src="./images/library-slides.webp"
+                width="2160"
+                height="1350"
+                loading="lazy"
+                alt="Slides with thumbnails on the left, the slide in the middle and speaker notes below"
+              />
+            </a>
+          </div>
+          <p class="links">
+            <a href="./library/design/">Open the design library</a>
+            <a href="./library/engineering/">Open the engineering library</a>
+          </p>
         </section>
 
         <section class="skills" id="skills" aria-labelledby="skills-title">
@@ -162,6 +204,33 @@
             </div>
           </div>
           <div class="skill-group">
+            <h3 id="group-infrastructure">Infrastructure</h3>
+            <div class="skill-list">
+              <a class="skill-row" href="./pack/skills/terraform/SKILL.md" data-source
+                ><code>terraform</code><span>Terraform and OpenTofu, plans read first.</span></a
+              >
+              <a class="skill-row" href="./pack/skills/pulumi/SKILL.md" data-source
+                ><code>pulumi</code><span>Pulumi in TypeScript, tested with mocks.</span></a
+              >
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3 id="group-libraries">Libraries</h3>
+            <div class="skill-list">
+              <a class="skill-row" href="./pack/skills/design-system/SKILL.md" data-source
+                ><code>design-system</code><span>Tokens, component contracts, versioning.</span></a
+              >
+              <a class="skill-row" href="./pack/skills/design-library/SKILL.md" data-source
+                ><code>design-library</code
+                ><span>Live components, screens, proposals and slides.</span></a
+              >
+              <a class="skill-row" href="./pack/skills/engineering-library/SKILL.md" data-source
+                ><code>engineering-library</code
+                ><span>System maps, tables, flows, decisions, runbooks.</span></a
+              >
+            </div>
+          </div>
+          <div class="skill-group">
             <h3 id="group-desktop">Desktop</h3>
             <div class="skill-list">
               <a class="skill-row" href="./pack/skills/tauri-app/SKILL.md" data-source
@@ -202,7 +271,7 @@
             <dt><code>--no-apply</code></dt>
             <dd>Copy the pack, leave agent config alone.</dd>
             <dt><code>--force</code></dt>
-            <dd>Update the pack. Replaced files are backed up.</dd>
+            <dd>Update the pack and remove renamed skills. Replaced files are backed up.</dd>
           </dl>
           <p class="section-copy">All flags: <a href="./readme.md" data-source>README</a>.</p>
         </section>

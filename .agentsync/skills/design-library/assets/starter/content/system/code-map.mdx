@@ -1,0 +1,34 @@
+---
+title: Code map
+description: One repository. Each app can be built and tested on its own.
+also: [repo, monorepo, folders, structure]
+---
+
+```text
+apps/
+  board/       React, for the office
+  phone/       Expo, for technicians
+  tracking/    One page, for customers
+  api/         Hono, one folder per subject
+packages/
+  ui/          tokens.css and every component
+  shared/      Zod schemas used on both sides
+  database/    Drizzle schema and migrations
+workers/       One file per kind of job
+library/       What you are reading
+```
+
+## Where does it go?
+
+| You are adding                       | It goes in                                                            |
+| ------------------------------------ | --------------------------------------------------------------------- |
+| A rule about visits, money or people | `apps/api`, in the folder of that subject                             |
+| Something two apps need to agree on  | `packages/shared`                                                     |
+| A button, a color, a status          | `packages/ui`, then its page under [Components](/components)          |
+| A call to an outside service         | `workers`. The API calls only Stripe, because the customer is waiting |
+
+## Rules that keep it simple
+
+- Apps never import from each other.
+- Only the API and the workers open the database. Both use `packages/database`.
+- A schema in `packages/shared` is the only place a request is described. The types come from it.

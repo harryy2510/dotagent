@@ -38,7 +38,7 @@ Stop at the first step that holds:
 
 1. **One source per fact.** Every type, schema, constant, list, message, path and rule has one
    owner; everything else imports or derives it. A value defined twice is a bug.
-2. **One type end to end.** Types are derived (`z.infer`, `$inferSelect`, `drizzle-orm/zod`,
+2. **One type end to end.** Types are derived (`z.infer`, `$inferSelect`, Drizzle's Zod schemas,
    `ReturnType`, `typeof`, `Pick`, `Omit`), never hand-written. A field has one shape and one
    "empty" (`null` or required) from the database to the screen. No `null`/`undefined`/`''`
    conversions between layers.
