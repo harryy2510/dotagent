@@ -244,6 +244,7 @@ body {
 }
 
 .menu-pages {
+	position: relative;
 	flex: 1;
 	min-height: 0;
 	overflow-y: auto;
@@ -514,6 +515,8 @@ body {
 
 /* ───────── One frame for every page ───────── */
 .lib main {
+	/* Holds hidden labels inside the scroller. Without it they stretch the whole page. */
+	position: relative;
 	flex: 1;
 	min-height: 0;
 	overflow-y: auto;

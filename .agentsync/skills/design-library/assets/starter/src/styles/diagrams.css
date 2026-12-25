@@ -455,6 +455,7 @@
 
 /* ───────── Who talks to whom ───────── */
 .sequence {
+	position: relative;
 	--column: minmax(148px, 1fr);
 	overflow: auto;
 	min-height: 0;

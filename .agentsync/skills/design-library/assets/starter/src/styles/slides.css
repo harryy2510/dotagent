@@ -207,6 +207,7 @@
 }
 
 .rail {
+	position: relative;
 	display: grid;
 	align-content: start;
 	gap: 6px;
@@ -447,6 +448,7 @@
 }
 
 .presenter-notes {
+	position: relative;
 	overflow-y: auto;
 	max-width: 60ch;
 	font-size: 25px;

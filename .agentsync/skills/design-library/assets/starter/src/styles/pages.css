@@ -119,6 +119,7 @@
 }
 
 .doc > :has(> table) {
+	position: relative;
 	margin-top: 18px;
 	overflow-x: auto;
 }

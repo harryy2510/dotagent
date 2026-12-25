@@ -761,6 +761,7 @@
 	}
 
 	.shots:not([data-wide], [data-count='1']) {
+		position: relative;
 		display: flex;
 		gap: 18px;
 		overflow-x: auto;

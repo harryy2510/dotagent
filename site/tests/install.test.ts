@@ -18,8 +18,11 @@ import { once } from "node:events";
 import { createHash } from "node:crypto";
 
 const installer = resolve(import.meta.dirname, "../../install.sh");
-// The mock CLIs are Bun scripts and the tests run under Node, so resolve the bun binary.
-const bun = execFileSync("/bin/sh", ["-c", "command -v bun"], { encoding: "utf8" }).trim();
+// The mock CLIs are Bun scripts. Ask Bun for its own path: `bun` on PATH can be a launcher (Vite+, mise)
+// that tries to download Bun again in each test's empty HOME.
+const bun = execFileSync("bun", ["--no-env-file", "-p", "process.execPath"], {
+  encoding: "utf8",
+}).trim();
 const roots: string[] = [];
 
 // A real child-process boundary, but no network, package manager, native agent,
